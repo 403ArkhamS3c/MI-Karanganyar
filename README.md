@@ -1,6 +1,6 @@
 # MI Karanganyar, Dataset Situs mimkra.sch.id
 
-Dataset hasil scraping situs resmi **Madrasah Ibtidaiyah (MI) Muhammadiyah Karanganyar**, <https://mimkra.sch.id/> — yang memuat penjelasan madrasah, profil Amal Usaha Muhammadiyah (AUM), visi & misi, data pokok, fasilitas, guru & karyawan, program, prestasi, hingga arsip berita.
+Dataset hasil scraping situs resmi **Madrasah Ibtidaiyah (MI) Muhammadiyah Karanganyar**, <https://mimkra.sch.id/> yang memuat penjelasan madrasah, profil Amal Usaha Muhammadiyah (AUM), visi & misi, data pokok, fasilitas, guru & karyawan, program, prestasi, hingga arsip berita.
 
 - **Sumber:** <https://mimkra.sch.id/>
 - **Tanggal scraping:** 8 Desember 2026
