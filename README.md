@@ -4,7 +4,7 @@ Dataset hasil scraping situs resmi **Madrasah Ibtidaiyah (MI) Muhammadiyah Karan
 
 - **Sumber:** <https://mimkra.sch.id/>
 - **Tanggal scraping:** 8 Desember 2026
-- **Metode:** WordPress REST API (`/wp-json/wp/v2/...`) —> lihat [Metode scraping](#metode-scraping)
+- **Metode:** WordPress REST API (`/wp-json/wp/v2/...`) --> lihat [Metode scraping](#metode-scraping)
 - **Isi:** 31 halaman · 712 postingan · 26 kategori
 
 ---
