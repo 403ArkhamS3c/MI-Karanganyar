@@ -1,0 +1,71 @@
+# Docker Compose backend MI Muhammadiyah Karanganyar
+#
+# Layanan: db (PostgreSQL 17) + api (Django + DRF + Gunicorn).
+# Service `web` (frontend Next.js) dapat ditambahkan setelah frontend siap —
+# lihat contoh blok yang dikomentari di bagian bawah.
+#
+# Pemakaian:
+#   docker compose up --build
+#   docker compose exec api python manage.py seed_data
+#   docker compose exec api python manage.py createsuperuser   # opsional
+
+name: mi-karanganyar-backend
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mi}
+      POSTGRES_DB: ${POSTGRES_DB:-mi_karanganyar}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mi} -d ${POSTGRES_DB:-mi_karanganyar}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-dev-only-ganti-secret-key-ini}
+      DEBUG: ${DEBUG:-False}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      # Bila POSTGRES_USER/PASSWORD diubah, sesuaikan DATABASE_URL ini.
+      DATABASE_URL: ${DATABASE_URL:-postgresql://mi:mi@db:5432/mi_karanganyar}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-http://localhost:3000}
+      JWT_ACCESS_MINUTES: ${JWT_ACCESS_MINUTES:-15}
+      JWT_REFRESH_DAYS: ${JWT_REFRESH_DAYS:-1}
+      CONTACT_THROTTLE_RATE: ${CONTACT_THROTTLE_RATE:-5/min}
+      # Dataset dibaca dari folder data/ di root repository (read-only).
+      SEED_DATA_DIR: /data
+      SEED_ADMIN_USERNAME: ${SEED_ADMIN_USERNAME:-admin}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-admin123}
+    volumes:
+      - media_data:/app/media
+      - ../data:/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+# Contoh penambahan frontend (aktifkan setelah folder frontend tersedia):
+#
+#   web:
+#     build: ../frontend
+#     ports:
+#       - "3000:3000"
+#     environment:
+#       API_INTERNAL_URL: http://api:8000
+#       NEXT_PUBLIC_API_URL: http://localhost:8000
+#     depends_on:
+#       - api
+
+volumes:
+  postgres_data:
+  media_data:
