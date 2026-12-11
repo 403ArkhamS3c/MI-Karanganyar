@@ -160,3 +160,21 @@ Alur kerja: `python3` + `requests` (pengambilan, paginasi) → `html2text` (konv
 | Kategori | 26 |
 | Rentang postingan | 2011-01-10 – 2026-12-05 |
 | Ukuran dataset | ±6,6 MB |
+
+---
+
+## Backend (Django REST Framework)
+
+Backend API untuk website MI Muhammadiyah Karanganyar ada di folder
+[`backend/`](backend/) — dokumentasi lengkap (kontrak endpoint untuk
+frontend, cara menjalankan, Docker, pengujian) ada di
+[`backend/README.md`](backend/README.md).
+
+```bash
+cd backend
+cp .env.example .env
+uv sync
+uv run python manage.py migrate
+uv run python manage.py seed_data     # mengisi data dari folder data/
+uv run python manage.py runserver     # http://localhost:8000/api/docs/
+```

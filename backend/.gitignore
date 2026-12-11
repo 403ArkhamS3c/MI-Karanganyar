@@ -1,0 +1,23 @@
+# Environment — rahasia, jangan pernah di-commit
+.env
+
+# Database lokal
+*.sqlite3
+db.sqlite3
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# File hasil runtime
+media/*
+!media/.gitkeep
+staticfiles/*
+!staticfiles/.gitkeep
+*.log
+
+# Sistem
+.DS_Store
