@@ -1,0 +1,32 @@
+# Dependensi
+node_modules/
+
+# Lingkungan lokal
+.env
+*.local
+
+# Build
+dist/
+dist-ssr/
+
+# Log
+logs/
+*.log
+npm-debug.log*
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Python / Django
+__pycache__/
+*.py[cod]
+.venv/
+db.sqlite3
