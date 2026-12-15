@@ -54,7 +54,11 @@ uv run python manage.py test tests
 daftar kategori, 401/403 kelola, login JWT, pesan kontak + throttling 429,
 filter agenda, upload gambar, dsb.).
 
-## 3. Menjalankan dengan Docker (PostgreSQL 17)
+## 3. Menjalankan dengan Docker (PostgreSQL 17 + frontend)
+
+Seluruh stack bisa dijalankan **hanya dengan Docker** — tanpa perlu
+Python, uv, Node, atau npm terpasang di perangkat (aman dari perbedaan
+versi antar device).
 
 ```bash
 cd backend
@@ -62,9 +66,13 @@ docker compose up --build
 docker compose exec api python manage.py seed_data
 ```
 
-- API: `http://localhost:8000`
+- **Situs (frontend):** `http://localhost:8080` (service `web`, port via `WEB_PORT`)
+- **API:** `http://localhost:8000` — Swagger di `/api/docs/`
+- **Frontend:** build React/Vite di dalam container `node:22-alpine`,
+  dilayani nginx; path `/api` & `/media` di-proxy ke service `api`
+  (same-origin, jadi tidak perlu CORS)
 - PostgreSQL: service `db`, volume `postgres_data`
-- Media upload: volume `media_data` (persisten)
+- Media upload: volume `media_data` (persisten, dibaca nginx & Django)
 - Dataset: di-mount read-only ke `/data`
 - Migrasi & collectstatic dijalankan otomatis oleh entrypoint sebelum Gunicorn.
 
@@ -246,7 +254,7 @@ backend/
 ├── tests/                  # 37 pengujian API
 ├── scripts/entrypoint.sh   # migrate -> collectstatic -> gunicorn
 ├── Dockerfile
-├── docker-compose.yml      # db (PostgreSQL 17) + api
+├── docker-compose.yml      # db (PostgreSQL 17) + api + web (frontend/nginx)
 ├── .env.example
 └── README.md               # dokumen ini
 ```

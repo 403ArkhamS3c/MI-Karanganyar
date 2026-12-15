@@ -1,16 +1,66 @@
-# React + Vite
+# Frontend — Website MI Muhammadiyah Karanganyar
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Situs React19 + Vite8 yang menarik seluruh data (profil, berita, pengurus,
+agenda, layanan, tautan) dari [backend Django REST Framework](../backend/).
 
-Currently, two official plugins are available:
+## Menjalankan (pengembangan)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Prasyarat: Node.js18+ (diuji dengan Node22).
 
-## React Compiler
+```bash
+npm install
+npm run dev            # → http://localhost:5173
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Pastikan backend sudah berjalan di `http://localhost:8000` (lihat
+[`backend/README.md`](../backend/README.md)) — bila belum, halaman menampilkan
+pesan "Gagal memuat data".
 
-## Expanding the ESLint configuration
+Perintah lain:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run lint           # periksa kode dengan ESLint
+npm run build          # build produksi ke folder dist/
+npm run preview        # pratinjau hasil build
+```
+
+## Konfigurasi
+
+| Berkas | Fungsi |
+|---|---|
+| `.env` | `VITE_API_BASE_URL` — base URL API (default `http://localhost:8000/api`) |
+| `.env.example` | templat untuk `.env` |
+
+Saat **build lewat Docker**, nilai `VITE_API_BASE_URL=/api` dibake otomatis
+(lewat `ARG` di Dockerfile) sehingga request diteruskan nginx ke backend
+tanpa CORS.
+
+## Menjalankan dengan Docker
+
+Tanpa perlu Node lokal — build dilakukan di container `node:22-alpine`,
+hasilnya dilayani nginx:
+
+```bash
+cd backend
+docker compose up --build     # service `web` → http://localhost:8080
+```
+
+Berkas terkait:
+
+- `Dockerfile` — dua tahap: build Vite (Node22) → saji nginx
+- `nginx.conf` — fallback SPA + proxy `/api` dan `/media` ke service `api`
+- `.dockerignore` — jauhkan `node_modules`, `dist`, dan `.env` dari konteks build
+
+## Struktur
+
+```
+src/
+├── main.jsx              ← bootstrap React
+├── App.jsx               ← rute (react-router)
+├── services/api.js       ← semua pemanggilan endpoint backend
+├── utils/format.js       ← format tanggal/angka/inisial, pemetaan berita
+├── layouts/MainLayout.jsx
+├── components/           ← Navbar, Footer, Hero, NewsCard, ProgramCard
+├── pages/                ← Home, Profile, Teachers, News, NewsDetail, Contact
+└── data/dummyData.js     ← data cadangan (belum dipakai halaman aktif)
+```

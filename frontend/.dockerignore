@@ -1,0 +1,20 @@
+# Dependensi & hasil build — cukup dari package.json + npm ci
+node_modules
+dist
+dist-ssr
+
+# Log & editor
+logs
+*.log
+npm-debug.log*
+
+# Environment — URL API dibake lewat ARG VITE_API_BASE_URL saat build Docker
+.env
+.env.*
+!.env.example
+
+# Berkas lain
+.git
+.gitignore
+*.local
+.DS_Store

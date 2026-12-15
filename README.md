@@ -181,8 +181,30 @@ dari API backend melalui variabel `VITE_API_BASE_URL`
 
 - **[uv](https://docs.astral.sh/uv/)** — manajer paket Python (backend)
 - **Node.js18+** & npm (frontend; diuji dengan Node22)
+- **Alternatif: [Docker](https://docs.docker.com/)** — lihat [jalur Docker](#alternatif-jalankan-semua-dengan-docker-tanpa-python--node-lokal)
+  bila tidak ingin memasang Python/Node di perangkat
 
-### 1. Menjalankan backend
+### Alternatif: jalankan semua dengan Docker (tanpa Python/Node lokal)
+
+Cocok untuk perangkat baru atau agar hasil identik antar device —
+cukup Docker, versi Node/Python host tidak berpengaruh:
+
+```bash
+cd backend
+docker compose up --build          # db + api + web sekaligus
+docker compose exec api python manage.py seed_data   # sekali saja
+```
+
+| Layanan | URL |
+|---|---|
+| Situs (frontend, nginx) | <http://localhost:8080> |
+| API + Swagger | <http://localhost:8000/api/docs/> |
+
+Build frontend dilakukan di dalam container `node:22-alpine`, lalu aset
+statis dilayani nginx dengan `/api` di-proxy ke backend (same-origin,
+tanpa CORS). Port situs bisa diubah dengan variabel `WEB_PORT`.
+
+###1. Menjalankan backend
 
 ```bash
 cd backend
