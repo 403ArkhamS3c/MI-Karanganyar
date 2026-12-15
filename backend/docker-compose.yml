@@ -1,15 +1,17 @@
-# Docker Compose backend MI Muhammadiyah Karanganyar
+# Docker Compose website MI Muhammadiyah Karanganyar
 #
-# Layanan: db (PostgreSQL 17) + api (Django + DRF + Gunicorn).
-# Service `web` (frontend Next.js) dapat ditambahkan setelah frontend siap —
-# lihat contoh blok yang dikomentari di bagian bawah.
+# Layanan: db (PostgreSQL 17) + api (Django + DRF + Gunicorn)
+#          + web (frontend React/Vite dilayani nginx).
 #
-# Pemakaian:
+# Pemakaian (cukup butuh Docker — tanpa perlu Python/Node lokal):
 #   docker compose up --build
 #   docker compose exec api python manage.py seed_data
 #   docker compose exec api python manage.py createsuperuser   # opsional
+#
+# Akses: situs http://localhost:8080 · API http://localhost:8000
+#        Swagger http://localhost:8000/api/docs/
 
-name: mi-karanganyar-backend
+name: mi-karanganyar
 
 services:
   db:
@@ -54,17 +56,19 @@ services:
       db:
         condition: service_healthy
 
-# Contoh penambahan frontend (aktifkan setelah folder frontend tersedia):
-#
-#   web:
-#     build: ../frontend
-#     ports:
-#       - "3000:3000"
-#     environment:
-#       API_INTERNAL_URL: http://api:8000
-#       NEXT_PUBLIC_API_URL: http://localhost:8000
-#     depends_on:
-#       - api
+  # Frontend (React + Vite): build di container Node lalu dilayani nginx.
+  # Aset statis + proxy /api ke backend → satu origin, tanpa CORS.
+  web:
+    build: ../frontend
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    volumes:
+      # Media backend dibaca nginx langsung (Django tidak menyajikan
+      # /media/ saat DEBUG=False).
+      - media_data:/var/www/media:ro
+    depends_on:
+      - api
 
 volumes:
   postgres_data:
