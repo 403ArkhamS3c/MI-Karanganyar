@@ -1,13 +1,60 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
 import ProgramCard from '../components/ProgramCard';
 import NewsCard from '../components/NewsCard';
-import { schoolStats, programsData, newsData } from '../data/dummyData';
+import { getBerita, getLayanan, getProfil } from '../services/api';
+import { formatNumber, toNewsCard, truncate } from '../utils/format';
+
+const WARNA_PROGRAM = ['var(--color-sky-tint)', 'var(--color-pastel-yellow)', 'var(--color-cream)'];
 
 export default function Home() {
+  const [profil, setProfil] = useState(null);
+  const [program, setProgram] = useState([]);
+  const [news, setNews] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([getProfil(), getLayanan(), getBerita()])
+      .then(([profilData, layananData, beritaData]) => {
+        if (!active) return;
+        setProfil(profilData);
+        setProgram(layananData.results.slice(0, 3));
+        setNews(beritaData.results.slice(0, 3).map(toNewsCard));
+      })
+      .catch(() => {
+        if (active) {
+          setError('Gagal memuat data. Pastikan backend berjalan di http://localhost:8000.');
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const schoolStats = profil
+    ? [
+        { id: 1, label: 'Siswa Aktif', value: formatNumber(profil.student_count) },
+        { id: 2, label: 'Guru & Staf', value: formatNumber(profil.teacher_count) },
+        { id: 3, label: 'Akreditasi', value: `Terakreditasi ${profil.accreditation}` },
+        { id: 4, label: 'Tahun Berdiri', value: profil.founded_date?.slice(0, 4) ?? '-' },
+      ]
+    : [];
+
   return (
     <>
       <Hero />
+
+      {error && (
+        <div className="container" style={{ paddingTop: '24px' }}>
+          <p style={{ color: '#B3261E', fontWeight: 600 }}>{error}</p>
+        </div>
+      )}
 
       {/* Statistik Singkat */}
       <section style={{ padding: '40px 0' }}>
@@ -19,9 +66,9 @@ export default function Home() {
             gap: '20px',
           }}
         >
-          {schoolStats.map((stat) => (
+          {(loading ? Array.from({ length: 4 }) : schoolStats).map((stat, index) => (
             <div
-              key={stat.id}
+              key={stat?.id ?? index}
               style={{
                 backgroundColor: 'var(--color-white)',
                 border: '2px solid var(--color-sky-tint)',
@@ -31,10 +78,10 @@ export default function Home() {
               }}
             >
               <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--color-text-blue)' }}>
-                {stat.value}
+                {loading ? '…' : stat.value}
               </div>
               <div style={{ fontSize: '0.92rem', color: 'var(--color-text-muted)', fontWeight: 500 }}>
-                {stat.label}
+                {loading ? 'Memuat' : stat.label}
               </div>
             </div>
           ))}
@@ -58,8 +105,13 @@ export default function Home() {
               gap: '24px',
             }}
           >
-            {programsData.map((program) => (
-              <ProgramCard key={program.id} {...program} />
+            {(loading ? Array.from({ length: 3 }) : program).map((item, index) => (
+              <ProgramCard
+                key={item?.id ?? index}
+                title={loading ? 'Memuat…' : item.title}
+                description={loading ? '' : truncate(item.description, 170)}
+                bgColor={WARNA_PROGRAM[index % WARNA_PROGRAM.length]}
+              />
             ))}
           </div>
         </div>
@@ -96,9 +148,21 @@ export default function Home() {
               gap: '24px',
             }}
           >
-            {newsData.map((item) => (
-              <NewsCard key={item.id} news={item} />
-            ))}
+            {(loading ? Array.from({ length: 3 }) : news).map((item, index) =>
+              loading ? (
+                <div
+                  key={index}
+                  style={{
+                    height: '320px',
+                    backgroundColor: 'var(--color-white)',
+                    border: '1px solid var(--color-sky-tint)',
+                    borderRadius: 'var(--radius-md)',
+                  }}
+                />
+              ) : (
+                <NewsCard key={item.id} news={item} />
+              ),
+            )}
           </div>
         </div>
       </section>

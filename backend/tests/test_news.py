@@ -67,3 +67,20 @@ class NewsPublicAPITests(BaseAPITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["title"], "Juara Olimpiade")
+
+    def test_daftar_kategori_hanya_yang_dipakai_berita_terbit(self):
+        dipakai = Category.objects.create(name="Prestasi", slug="prestasi")
+        Category.objects.create(name="Tak Terpakai", slug="tak-terpakai")
+        berita = create_news("Juara Olimpiade")
+        berita.categories.add(dipakai)
+
+        kategori_draf = Category.objects.create(name="Kategori Draf", slug="kategori-draf")
+        draf = create_news("Masih Draf", status=News.Status.DRAFT, published_at=None)
+        draf.categories.add(kategori_draf)
+
+        response = self.client.get("/api/kategori/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        names = [item["name"] for item in response.data]
+        self.assertIn("Prestasi", names)
+        self.assertNotIn("Tak Terpakai", names)
+        self.assertNotIn("Kategori Draf", names)

@@ -12,11 +12,31 @@ export default function NewsCard({ news }) {
         flexDirection: 'column',
       }}
     >
-      <img
-        src={news.image}
-        alt={news.title}
-        style={{ width: '100%', height: '190px', objectFit: 'cover' }}
-      />
+      {news.image ? (
+        <img
+          src={news.image}
+          alt={news.title}
+          style={{ width: '100%', height: '190px', objectFit: 'cover' }}
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          style={{
+            width: '100%',
+            height: '190px',
+            background: 'linear-gradient(135deg, var(--color-sky-tint), var(--color-pastel-yellow))',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '1.6rem',
+            fontWeight: 800,
+            color: 'var(--color-text-blue)',
+            letterSpacing: '1px',
+          }}
+        >
+          MI KARANGANYAR
+        </div>
+      )}
       <div style={{ padding: '20px', flex: 1, display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '0.8rem' }}>
           <span

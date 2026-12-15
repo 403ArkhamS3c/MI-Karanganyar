@@ -1,8 +1,34 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpenCheck, Target } from 'lucide-react';
-import { profileData } from '../data/dummyData';
+import { getProfil } from '../services/api';
+import { formatNumber } from '../utils/format';
 
 export default function Profile() {
+  const [profil, setProfil] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    getProfil()
+      .then((data) => active && setProfil(data))
+      .catch(() => active && setError('Gagal memuat profil. Pastikan backend berjalan di http://localhost:8000.'))
+      .finally(() => active && setLoading(false));
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const highlights = profil
+    ? [
+        { label: 'Tahun Berdiri', value: profil.founded_date?.slice(0, 4) ?? '-' },
+        { label: 'Status Akreditasi', value: `Terakreditasi ${profil.accreditation}` },
+        { label: 'Jumlah Siswa', value: formatNumber(profil.student_count) },
+        { label: 'Guru & Staf', value: formatNumber(profil.teacher_count) },
+      ]
+    : [];
+
   return (
     <div style={{ paddingBottom: '56px' }}>
       {/* Header Halaman */}
@@ -28,14 +54,22 @@ export default function Profile() {
             Profil Madrasah
           </span>
           <h1 style={{ fontSize: 'clamp(1.9rem, 3.5vw, 2.6rem)', fontWeight: 800, marginBottom: '12px' }}>
-            Mengenal Lebih Dekat MI Karanganyar
+            {loading ? 'Memuat…' : profil?.name ?? 'Profil Madrasah'}
           </h1>
           <p style={{ color: 'var(--color-text-muted)', maxWidth: '640px' }}>
-            Madrasah Ibtidaiyah yang berkomitmen menghadirkan pendidikan dasar Islam yang hangat,
-            terstruktur, dan mendampingi tumbuh kembang siswa setiap hari.
+            {loading
+              ? 'Memuat data profil madrasah…'
+              : profil?.description ??
+                'Madrasah Ibtidaiyah yang berkomitmen menghadirkan pendidikan dasar Islam yang hangat, terstruktur, dan mendampingi tumbuh kembang siswa setiap hari.'}
           </p>
         </div>
       </section>
+
+      {error && (
+        <div className="container" style={{ paddingTop: '24px' }}>
+          <p style={{ color: '#B3261E', fontWeight: 600 }}>{error}</p>
+        </div>
+      )}
 
       {/* Identitas Singkat */}
       <section className="container" style={{ paddingTop: '40px' }}>
@@ -47,9 +81,9 @@ export default function Profile() {
             marginBottom: '44px',
           }}
         >
-          {profileData.highlights.map((item) => (
+          {(loading ? Array.from({ length: 4 }) : highlights).map((item, index) => (
             <div
-              key={item.label}
+              key={item?.label ?? index}
               style={{
                 backgroundColor: 'var(--color-white)',
                 border: '2px solid var(--color-sky-tint)',
@@ -58,9 +92,9 @@ export default function Profile() {
               }}
             >
               <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '4px' }}>
-                {item.label}
+                {loading ? 'Memuat' : item.label}
               </div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 800 }}>{item.value}</div>
+              <div style={{ fontSize: '1.35rem', fontWeight: 800 }}>{loading ? '…' : item.value}</div>
             </div>
           ))}
         </div>
@@ -84,7 +118,9 @@ export default function Profile() {
               <Target size={22} />
               <h2 style={{ fontSize: '1.4rem' }}>Visi Madrasah</h2>
             </div>
-            <p style={{ fontSize: '1rem', color: 'var(--color-text-blue)' }}>{profileData.vision}</p>
+            <p style={{ fontSize: '1rem', color: 'var(--color-text-blue)' }}>
+              {loading ? 'Memuat…' : profil?.vision ?? '-'}
+            </p>
           </div>
 
           <div
@@ -107,8 +143,8 @@ export default function Profile() {
                 color: 'var(--color-text-blue)',
               }}
             >
-              {profileData.missions.map((mission, idx) => (
-                <li key={idx}>{mission}</li>
+              {(loading ? Array.from({ length: 3 }) : profil?.mission ?? []).map((mission, idx) => (
+                <li key={idx}>{loading ? 'Memuat…' : mission}</li>
               ))}
             </ul>
           </div>
