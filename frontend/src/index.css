@@ -1,76 +1,179 @@
 :root {
-  --color-soft-blue: #A9D8F5;
-  --color-pastel-yellow: #FFE7A3;
-  --color-white: #FFFFFF;
-  --color-sky-tint: #DCEFFD;
-  --color-cream: #FFF5D9;
-  --color-text-blue: #38566D;
-  --color-text-muted: #5A768C;
-  --color-accent-coral: #F28B82;
+  /* Palet utama pastel pink (SAKRI-inspired) */
+  --bg-hero: #FFF4F7;
+  --bg-card-soft: #FFE4EC;
+  --accent-pink: #F472B6;
+  --accent-pink-strong: #EC4899;
+  --accent-pink-text: #9D174D;
+  --accent-pink-border: #FBCFE8;
 
+  /* Alias kompatibilitas komponen lama */
+  --color-cream: var(--bg-hero);
+  --color-pastel-yellow: var(--bg-card-soft);
+  --color-sky-tint: var(--bg-card-soft);
+  --color-soft-blue: var(--bg-card-soft);
+  --color-text-blue: var(--accent-pink-text);
+  --color-white: #FFFFFF;
+  --color-text-muted: #5C4B56;
+
+  /* Bentuk & bayangan */
   --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 28px;
-  --shadow-soft: 0 10px 25px rgba(56, 86, 109, 0.06);
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 12px 30px rgba(244, 114, 182, 0.14);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html,
+body {
   margin: 0;
   padding: 0;
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  background-color: var(--color-white);
-  color: var(--color-text-blue);
+  background-color: var(--bg-hero);
+  color: #2B1E26;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.6;
 }
 
-h1, h2, h3, h4 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  color: var(--color-text-blue);
-  line-height: 1.25;
-}
-
 a {
-  text-decoration: none;
   color: inherit;
 }
 
 .container {
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 24px;
+  width: min(1160px, 100% - 32px);
+  margin-inline: auto;
 }
 
+/* Tombol */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 24px;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
   font-size: 0.95rem;
+  text-decoration: none;
+  border: 1.5px solid transparent;
   cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-  border: 2px solid transparent;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-soft);
+  transform: translateY(-1px);
 }
 
 .btn-primary {
-  background-color: var(--color-pastel-yellow);
-  color: var(--color-text-blue);
+  background-color: var(--accent-pink-strong);
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-pink-text);
 }
 
 .btn-secondary {
   background-color: var(--color-white);
-  color: var(--color-text-blue);
-  border-color: var(--color-sky-tint);
+  color: var(--accent-pink-text);
+  border-color: var(--accent-pink-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-card-soft);
+}
+
+/* Header & logo navbar */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--accent-pink-border);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: var(--accent-pink-text);
+}
+
+.brand-subtitle {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent-pink-text);
+}
+
+/* Utilitas kartu & badge */
+.card-pink {
+  background-color: var(--color-white);
+  border: 1px solid var(--accent-pink-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.badge-pink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-card-soft);
+  color: var(--accent-pink-text);
+  border: 1px solid var(--accent-pink-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
 }

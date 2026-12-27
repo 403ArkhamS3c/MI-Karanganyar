@@ -5,13 +5,12 @@ export default function Hero() {
   return (
     <section
       style={{
-        backgroundColor: 'var(--color-cream)',
+        backgroundColor: 'var(--bg-hero)',
         padding: '64px 0 80px',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      {/* Aksen bentuk pastel lembut di sudut kanan atas */}
       <div
         style={{
           position: 'absolute',
@@ -20,8 +19,8 @@ export default function Hero() {
           width: '320px',
           height: '320px',
           borderRadius: '45% 55% 60% 40%',
-          backgroundColor: 'var(--color-pastel-yellow)',
-          opacity: 0.65,
+          backgroundColor: 'var(--bg-card-soft)',
+          opacity: 0.85,
           zIndex: 0,
         }}
       />
@@ -37,14 +36,15 @@ export default function Hero() {
           zIndex: 1,
         }}
       >
-        {/* Sisi Kiri: Headline & Tombol */}
         <div>
           <span
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              backgroundColor: 'var(--color-sky-tint)',
+              backgroundColor: 'var(--bg-card-soft)',
+              color: 'var(--accent-pink-text)',
+              border: '1px solid var(--accent-pink-border)',
               padding: '6px 14px',
               borderRadius: '999px',
               fontSize: '0.85rem',
@@ -57,8 +57,8 @@ export default function Hero() {
 
           <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', fontWeight: 800, marginBottom: '18px' }}>
             Tempat Anak Belajar dengan{' '}
-            <span style={{ color: '#E09F1F' }}>Gembira</span> dan{' '}
-            <span style={{ color: '#4A90E2' }}>Berakhlak.</span>
+            <span style={{ color: 'var(--accent-pink-strong)' }}>Gembira</span> dan{' '}
+            <span style={{ color: 'var(--accent-pink-text)' }}>Berakhlak.</span>
           </h1>
 
           <p
@@ -83,7 +83,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Sisi Kanan: Bingkai Foto Siswa */}
         <div style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
           <div
             style={{
@@ -93,7 +92,7 @@ export default function Hero() {
               overflow: 'hidden',
               border: '8px solid var(--color-white)',
               boxShadow: 'var(--shadow-soft)',
-              backgroundColor: 'var(--color-sky-tint)',
+              backgroundColor: 'var(--bg-card-soft)',
             }}
           >
             <img
@@ -103,13 +102,14 @@ export default function Hero() {
             />
           </div>
 
-          {/* Badge dekoratif melayang */}
           <div
             style={{
               position: 'absolute',
               bottom: '-16px',
               left: '16px',
-              backgroundColor: 'var(--color-soft-blue)',
+              backgroundColor: 'var(--bg-card-soft)',
+              color: 'var(--accent-pink-text)',
+              border: '1px solid var(--accent-pink-border)',
               padding: '12px 20px',
               borderRadius: '16px',
               fontWeight: 700,

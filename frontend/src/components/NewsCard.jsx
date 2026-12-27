@@ -7,9 +7,10 @@ export default function NewsCard({ news }) {
         backgroundColor: 'var(--color-white)',
         borderRadius: 'var(--radius-md)',
         overflow: 'hidden',
-        border: '1px solid var(--color-sky-tint)',
+        border: '1px solid var(--accent-pink-border)',
         display: 'flex',
         flexDirection: 'column',
+        boxShadow: 'var(--shadow-soft)',
       }}
     >
       <img
@@ -18,10 +19,21 @@ export default function NewsCard({ news }) {
         style={{ width: '100%', height: '190px', objectFit: 'cover' }}
       />
       <div style={{ padding: '20px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '0.8rem' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '8px',
+            marginBottom: '10px',
+            fontSize: '0.8rem',
+          }}
+        >
           <span
             style={{
-              backgroundColor: 'var(--color-pastel-yellow)',
+              backgroundColor: 'var(--bg-card-soft)',
+              color: 'var(--accent-pink-text)',
+              border: '1px solid var(--accent-pink-border)',
               padding: '3px 10px',
               borderRadius: '999px',
               fontWeight: 600,
@@ -36,13 +48,20 @@ export default function NewsCard({ news }) {
           <Link to={`/berita/${news.slug}`}>{news.title}</Link>
         </h3>
 
-        <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', marginBottom: '16px', flex: 1 }}>
+        <p
+          style={{
+            fontSize: '0.9rem',
+            color: 'var(--color-text-muted)',
+            marginBottom: '16px',
+            flex: 1,
+          }}
+        >
           {news.excerpt}
         </p>
 
         <Link
           to={`/berita/${news.slug}`}
-          style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--color-text-blue)' }}
+          style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--accent-pink-strong)' }}
         >
           Baca Selengkapnya →
         </Link>

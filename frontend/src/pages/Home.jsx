@@ -9,7 +9,6 @@ export default function Home() {
     <>
       <Hero />
 
-      {/* Statistik Singkat */}
       <section style={{ padding: '40px 0' }}>
         <div
           className="container"
@@ -24,13 +23,13 @@ export default function Home() {
               key={stat.id}
               style={{
                 backgroundColor: 'var(--color-white)',
-                border: '2px solid var(--color-sky-tint)',
+                border: '2px solid var(--accent-pink-border)',
                 borderRadius: 'var(--radius-md)',
                 padding: '24px',
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--color-text-blue)' }}>
+              <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--accent-pink-text)' }}>
                 {stat.value}
               </div>
               <div style={{ fontSize: '0.92rem', color: 'var(--color-text-muted)', fontWeight: 500 }}>
@@ -41,7 +40,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Program Unggulan */}
       <section style={{ padding: '48px 0' }}>
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto 36px' }}>
@@ -65,7 +63,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Berita Terbaru */}
       <section style={{ padding: '48px 0' }}>
         <div className="container">
           <div
