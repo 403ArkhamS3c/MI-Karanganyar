@@ -11,6 +11,10 @@ from config.schema import JWTAuthenticationScheme  # noqa: F401
 from config.health import health_check
 from apps.profile.auth import LoginView, LogoutView, MeView, RefreshView
 
+admin.site.site_header = "Admin MI Muhammadiyah Karanganyar"
+admin.site.site_title = "MI Muhammadiyah Karanganyar"
+admin.site.index_title = "Administrasi situs"
+
 urlpatterns = [
     path("health/", health_check, name="health"),
     path("admin/", admin.site.urls),

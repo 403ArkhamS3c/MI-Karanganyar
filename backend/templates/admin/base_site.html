@@ -1,0 +1,180 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | MI Muhammadiyah Karanganyar{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script>
+    (function () {
+      try {
+        localStorage.setItem("theme", "light");
+      } catch (e) {}
+
+      function forceLightTheme() {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.style.colorScheme = "light";
+        var darkLink = document.querySelector('link[href*="dark_mode.css"]');
+        if (darkLink) {
+          darkLink.disabled = true;
+          darkLink.media = "not all";
+        }
+      }
+
+      forceLightTheme();
+      document.addEventListener("DOMContentLoaded", forceLightTheme);
+      window.addEventListener("load", forceLightTheme);
+
+      // Cegah theme.js menimpa ulang localStorage setelah klik/event
+      var origSetItem = localStorage.setItem.bind(localStorage);
+      localStorage.setItem = function (key, value) {
+        if (key === "theme") {
+          value = "light";
+        }
+        origSetItem(key, value);
+        forceLightTheme();
+      };
+    })();
+  </script>
+{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <style>
+    :root,
+    :root[data-theme="dark"],
+    :root[data-theme="light"],
+    :root[data-theme="auto"] {
+      --primary: #134896 !important;
+      --secondary: #0f294a !important;
+      --accent: #1d63c7 !important;
+
+      --header-bg: #134896 !important;
+      --header-color: #ffffff !important;
+      --header-link-color: #ffffff !important;
+
+      --breadcrumbs-bg: #e6f0ff !important;
+      --breadcrumbs-fg: #0f294a !important;
+      --breadcrumbs-link-fg: #134896 !important;
+
+      --body-bg: #f3f7fc !important;
+      --body-fg: #0f294a !important;
+      --body-quiet-color: #4b5d73 !important;
+      --body-loud-color: #0f294a !important;
+
+      --link-fg: #134896 !important;
+      --link-hover-color: #0d336b !important;
+      --link-selected-fg: #0d336b !important;
+
+      --hairline-color: #cfe0f5 !important;
+      --border-color: #cfe0f5 !important;
+
+      --darkened-bg: #eef4fc !important;
+      --selected-bg: #dce9fa !important;
+      --selected-row: #eef4fc !important;
+
+      --button-fg: #ffffff !important;
+      --button-bg: #134896 !important;
+      --button-hover-bg: #0d336b !important;
+      --default-button-bg: #1d63c7 !important;
+      --default-button-hover-bg: #134896 !important;
+
+      --object-tools-fg: #0f294a !important;
+      --object-tools-bg: #eef4fc !important;
+      --object-tools-hover-bg: #dce9fa !important;
+    }
+
+    html,
+    body,
+    #container,
+    #main,
+    .main,
+    .content,
+    #content,
+    #content-main,
+    #content-related {
+      background: #f3f7fc !important;
+      background-color: #f3f7fc !important;
+      color: #0f294a !important;
+      color-scheme: light !important;
+    }
+
+    #header {
+      background: linear-gradient(90deg, #0d336b 0%, #134896 100%) !important;
+      color: #ffffff !important;
+      border-bottom: 1px solid #0b2b5c !important;
+    }
+
+    #header a,
+    #header a:link,
+    #header a:visited,
+    #site-name,
+    #site-name a,
+    #user-tools,
+    #user-tools button {
+      color: #ffffff !important;
+    }
+
+    .module,
+    .module table,
+    .dashboard .module,
+    #content-related .module,
+    .aligned,
+    .tabular,
+    .results,
+    #changelist-filter,
+    fieldset.module {
+      background: #ffffff !important;
+      color: #0f294a !important;
+      border: 1px solid #cfe0f5 !important;
+      border-radius: 12px !important;
+      box-shadow: 0 8px 24px rgba(19, 72, 150, 0.06) !important;
+    }
+
+    .module caption,
+    .module h2,
+    .inline-group h2,
+    #content-related .module h2 {
+      background: #eef4fc !important;
+      color: #134896 !important;
+      border-bottom: 1px solid #cfe0f5 !important;
+    }
+
+    .module caption {
+      background: #134896 !important;
+    }
+
+    .module caption a.section,
+    #content-related .module h2 {
+      color: #ffffff !important;
+    }
+
+    #content-related .module h2 {
+      background: #134896 !important;
+    }
+
+    tr,
+    th,
+    td {
+      background-color: #ffffff !important;
+      color: #0f294a !important;
+      border-color: #e5effa !important;
+    }
+
+    a.addlink,
+    a.changelink,
+    .module td a,
+    .module th a {
+      color: #134896 !important;
+    }
+
+    .object-tools a.addlink {
+      background: #134896 !important;
+      color: #ffffff !important;
+    }
+
+    .theme-toggle {
+      display: none !important;
+    }
+  </style>
+{% endblock %}

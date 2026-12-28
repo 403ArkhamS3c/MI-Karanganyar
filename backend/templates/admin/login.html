@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk | MI Muhammadiyah Karanganyar</title>
+  <style>
+    :root {
+      --bg-page: #f3f7fc;
+      --bg-card: #ffffff;
+      --bg-badge: #e6f0ff;
+      --text-primary: #0f294a;
+      --text-heading: #134896;
+      --text-muted: #4b5d73;
+      --border-soft: #cfe0f5;
+      --border-focus: #1d63c7;
+      --btn-bg: #eef4fc;
+      --btn-hover: #dce9fa;
+      --btn-text: #0f294a;
+      --error-bg: #fef2f2;
+      --error-text: #b91c1c;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, #f7faff 0%, var(--bg-page) 100%);
+      color: var(--text-primary);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 36px 34px;
+      box-shadow: 0 18px 45px rgba(19, 72, 150, 0.09);
+    }
+
+    .login-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-badge);
+      color: var(--text-heading);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .login-title {
+      margin: 0 0 10px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-heading);
+    }
+
+    .login-subtitle {
+      margin: 0 0 26px;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input[type="text"]:focus,
+    .form-group input[type="password"]:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(29, 99, 199, 0.14);
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--btn-text);
+      background: var(--btn-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .login-btn:hover {
+      background: var(--btn-hover);
+      border-color: #9ec0eb;
+    }
+
+    .errornote,
+    .errorlist {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--error-bg);
+      color: var(--error-text);
+      font-size: 0.88rem;
+      border: 1px solid #fecaca;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-card">
+    <span class="login-badge">Akses Pengelola</span>
+    <h1 class="login-title">Login Admin Madrasah</h1>
+    <p class="login-subtitle">
+      Kelola berita, pengumuman, dan informasi MI Muhammadiyah Karanganyar.
+    </p>
+
+    {% if form.errors or form.non_field_errors %}
+      <div class="errornote" role="alert">
+        {% if form.non_field_errors %}
+          {{ form.non_field_errors }}
+        {% else %}
+          Username atau sandi tidak valid. Silakan coba lagi.
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if user.is_authenticated and not user.is_staff %}
+      <div class="errornote" role="alert">
+        Akun Anda terautentikasi, tetapi belum memiliki hak akses staf untuk membuka Panel Admin.
+      </div>
+    {% endif %}
+
+    <form action="{{ app_path }}" method="post" id="login-form">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="id_username">Username</label>
+        <input
+          type="text"
+          name="username"
+          id="id_username"
+          value="{{ form.username.value|default:'' }}"
+          autocomplete="username"
+          placeholder="admin"
+          required
+          autofocus
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="id_password">Password</label>
+        <input
+          type="password"
+          name="password"
+          id="id_password"
+          autocomplete="current-password"
+          placeholder="••••••••"
+          required
+        >
+      </div>
+
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="login-btn">Masuk Dashboard</button>
+    </form>
+  </main>
+</body>
+</html>

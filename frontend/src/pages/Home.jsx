@@ -4,6 +4,7 @@ import {
   fetchNewsList,
   fetchProfileOverview,
 } from '../services/api';
+import GallerySection from '../components/GallerySection';
 
 const HERO_IMAGE_URL = '/hero-sekolah.png';
 const PMBM_SLIDES = [
@@ -342,6 +343,11 @@ export default function Home() {
           </section>
         </div>
       </section>
+
+      <GallerySection
+        overview={overview}
+        onOpenPmbm={() => setPmbmSlideIndex(0)}
+      />
 
       <section className="home-section">
         <div className="container">

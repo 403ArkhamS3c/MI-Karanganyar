@@ -1,0 +1,165 @@
+{% extends "admin/index.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <style>
+    /* Paksa nuansa putih-biru MI Muhammadiyah Karanganyar di halaman dashboard */
+    :root,
+    :root[data-theme="dark"],
+    :root[data-theme="light"],
+    :root[data-theme="auto"] {
+      --primary: #134896 !important;
+      --secondary: #0f294a !important;
+      --accent: #1d63c7 !important;
+      --header-bg: #134896 !important;
+      --header-color: #ffffff !important;
+      --header-link-color: #ffffff !important;
+      --breadcrumbs-bg: #e6f0ff !important;
+      --breadcrumbs-fg: #0f294a !important;
+      --breadcrumbs-link-fg: #134896 !important;
+      --body-bg: #f3f7fc !important;
+      --body-fg: #0f294a !important;
+      --body-quiet-color: #4b5d73 !important;
+      --body-loud-color: #0f294a !important;
+      --link-fg: #134896 !important;
+      --link-hover-color: #0d336b !important;
+      --hairline-color: #cfe0f5 !important;
+      --border-color: #cfe0f5 !important;
+      --darkened-bg: #eef4fc !important;
+      --selected-bg: #dce9fa !important;
+      --button-fg: #ffffff !important;
+      --button-bg: #134896 !important;
+      --button-hover-bg: #0d336b !important;
+      --default-button-bg: #1d63c7 !important;
+      --default-button-hover-bg: #134896 !important;
+      --object-tools-fg: #0f294a !important;
+      --object-tools-bg: #eef4fc !important;
+      --object-tools-hover-bg: #dce9fa !important;
+    }
+
+    html,
+    body,
+    #container,
+    #main,
+    .main,
+    .content,
+    #content,
+    #content-main,
+    #content-related {
+      background: #f3f7fc !important;
+      background-color: #f3f7fc !important;
+      color: #0f294a !important;
+      color-scheme: light !important;
+    }
+
+    .dashboard .titles-and-tools h1,
+    .dashboard #content h1 {
+      color: #0f294a !important;
+      font-weight: 700;
+    }
+
+    .dashboard .module,
+    .dashboard #content-related .module,
+    .dashboard .module table {
+      background: #ffffff !important;
+      color: #0f294a !important;
+      border: 1px solid #cfe0f5 !important;
+      border-radius: 12px !important;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(19, 72, 150, 0.06) !important;
+    }
+
+    .dashboard .module caption {
+      background: #134896 !important;
+      border-bottom: 1px solid #0d336b !important;
+      padding: 0;
+    }
+
+    .dashboard .module caption a.section {
+      display: block;
+      padding: 10px 14px;
+      color: #ffffff !important;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .dashboard #content-related .module h2 {
+      background: #134896 !important;
+      color: #ffffff !important;
+      border-bottom: 1px solid #0d336b !important;
+    }
+
+    .dashboard #content-related .module h3,
+    .dashboard #content-related .module p {
+      color: #0f294a !important;
+    }
+
+    .dashboard .module tr,
+    .dashboard .module th,
+    .dashboard .module td {
+      background-color: #ffffff !important;
+      color: #0f294a !important;
+      border-color: #e5effa !important;
+    }
+
+    .dashboard .module tr:hover th,
+    .dashboard .module tr:hover td {
+      background-color: #f4f8fe !important;
+    }
+
+    .dashboard a.addlink,
+    .dashboard a.changelink,
+    .dashboard .module th a {
+      color: #134896 !important;
+    }
+
+    .dashboard a.addlink:hover,
+    .dashboard a.changelink:hover,
+    .dashboard .module th a:hover {
+      color: #0d336b !important;
+    }
+
+    .theme-toggle {
+      display: none !important;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <div id="content-main" class="app-list">
+    {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+  </div>
+{% endblock %}
+
+{% block sidebar %}
+  <div id="content-related">
+    <div class="module" id="recent-actions-module">
+      <h2>{% translate "Recent actions" %}</h2>
+      <h3>{% translate "My actions" %}</h3>
+      {% load log %}
+      {% get_admin_log 10 as admin_log for_user user %}
+      {% if not admin_log %}
+        <p>{% translate "None available" %}</p>
+      {% else %}
+        <ul class="actionlist">
+          {% for entry in admin_log %}
+            <li class="{% if entry.is_addition %}addlink{% endif %}{% if entry.is_change %}changelink{% endif %}{% if entry.is_deletion %}deletelink{% endif %}">
+              {% if entry.is_deletion or not entry.get_admin_url %}
+                {{ entry.object_repr }}
+              {% else %}
+                <a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>
+              {% endif %}
+              <br>
+              <span class="mini quiet">
+                {% filter capfirst %}
+                  {{ entry.content_type.name }}
+                {% endfilter %}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
