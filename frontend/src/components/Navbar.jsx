@@ -1,121 +1,166 @@
-import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+
+const LOGO_URL = '/logo-mi.png';
+
+const PROFILE_ITEMS = [
+  { label: 'Selayang Pandang', to: '/profil#selayang-pandang' },
+  { label: 'Visi dan Misi', to: '/profil#visi-misi' },
+  { label: 'Fasilitas Madrasah', to: '/profil#fasilitas' },
+  { label: 'Layanan/Program Madrasah', to: '/profil#layanan-program' },
+  { label: 'Civitas Akademika', to: '/profil#civitas-akademika' },
+];
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef(null);
 
-  const navLinks = [
-    { to: '/', label: 'Beranda' },
-    { to: '/profil', label: 'Profil' },
-    { to: '/akademik', label: 'Akademik' },
-    { to: '/guru', label: 'Guru' },
-    { to: '/prestasi', label: 'Prestasi' },
-    { to: '/berita', label: 'Berita' },
-    { to: '/galeri', label: 'Galeri' },
-  ];
+  const isHome = pathname === '/';
+  const closeMenus = () => {
+    setProfileOpen(false);
+    setMobileOpen(false);
+  };
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 40);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setProfileOpen(false);
+      }
+    }
+    function handleEscape(event) {
+      if (event.key === 'Escape') {
+        setProfileOpen(false);
+        setMobileOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
+
+  const isProfilActive = pathname.startsWith('/profil');
+  const headerClass =
+    !isHome || scrolled ? 'site-header site-header--solid' : 'site-header';
 
   return (
-    <header
-      style={{
-        backgroundColor: 'var(--color-white)',
-        borderBottom: '1px solid var(--color-sky-tint)',
-        position: 'sticky',
-        top: 0,
-        zIndex: 50,
-      }}
-    >
-      <div
-        className="container"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          height: '76px',
-        }}
-      >
-        {/* Logo */}
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div style={{ display: 'flex', gap: '4px' }}>
-            <span style={{ width: 12, height: 12, borderRadius: 4, background: '#FFE7A3' }} />
-            <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#A9D8F5' }} />
-            <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#F28B82' }} />
-          </div>
-          <div>
-            <strong style={{ display: 'block', fontSize: '1.05rem', letterSpacing: '-0.3px' }}>
-              MI KARANGANYAR
-            </strong>
-            <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-              Madrasah Ibtidaiyah
-            </span>
-          </div>
+    <header className={headerClass}>
+      <div className="container site-header__inner">
+        <Link to="/" className="brand-link">
+          <img
+            src={LOGO_URL}
+            alt="Logo MI Muhammadiyah Karanganyar"
+            className="brand-logo"
+          />
+          <span>MI Muhammadiyah Karanganyar</span>
         </Link>
 
-        {/* Menu Desktop */}
-        <nav className="desktop-nav" style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
-          {navLinks.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              style={({ isActive }) => ({
-                fontSize: '0.92rem',
-                fontWeight: isActive ? 700 : 500,
-                color: isActive ? 'var(--color-text-blue)' : 'var(--color-text-muted)',
-                borderBottom: isActive ? '2px solid var(--color-soft-blue)' : '2px solid transparent',
-                paddingBottom: '4px',
-              })}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        {/* Tombol CTA */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <Link to="/kontak" className="btn btn-primary" style={{ padding: '10px 18px', fontSize: '0.88rem' }}>
-            Info PPDB
-          </Link>
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle Menu"
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              color: 'var(--color-text-blue)',
-              display: 'none',
-            }}
-            className="mobile-menu-btn"
-          >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Dropdown Mobile */}
-      {menuOpen && (
-        <div
-          style={{
-            backgroundColor: 'var(--color-white)',
-            padding: '16px 24px 24px',
-            borderTop: '1px solid var(--color-sky-tint)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-          }}
+        <button
+          type="button"
+          className="mobile-toggle"
+          aria-expanded={mobileOpen}
+          aria-label="Buka navigasi"
+          onClick={() => setMobileOpen((prev) => !prev)}
         >
-          {navLinks.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              onClick={() => setMenuOpen(false)}
-              style={{ fontWeight: 600, padding: '6px 0' }}
+          Menu
+        </button>
+
+        <nav aria-label="Navigasi utama">
+          <ul className={`nav-list ${mobileOpen ? 'open' : ''}`}>
+            <li>
+              <NavLink
+                to="/"
+                end
+                onClick={closeMenus}
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              >
+                Beranda
+              </NavLink>
+            </li>
+
+            <li
+              ref={dropdownRef}
+              className="nav-dropdown"
+              onMouseEnter={() => {
+                if (window.innerWidth > 820) setProfileOpen(true);
+              }}
+              onMouseLeave={() => {
+                if (window.innerWidth > 820) setProfileOpen(false);
+              }}
             >
-              {item.label}
-            </NavLink>
-          ))}
-        </div>
-      )}
+              <button
+                type="button"
+                className={`nav-dropdown-btn ${isProfilActive ? 'active' : ''}`}
+                aria-expanded={profileOpen}
+                aria-haspopup="menu"
+                onClick={() => setProfileOpen((prev) => !prev)}
+              >
+                Profil <span aria-hidden="true">v</span>
+              </button>
+
+              {profileOpen && (
+                <div className="nav-dropdown-menu" role="menu">
+                  {PROFILE_ITEMS.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      role="menuitem"
+                      className="nav-dropdown-item"
+                      onClick={closeMenus}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </li>
+
+            <li>
+              <NavLink
+                to="/berita"
+                onClick={closeMenus}
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              >
+                Berita
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
+                to="/agenda"
+                onClick={closeMenus}
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              >
+                Agenda
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
+                to="/kontak"
+                onClick={closeMenus}
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              >
+                Kontak
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
   );
 }
