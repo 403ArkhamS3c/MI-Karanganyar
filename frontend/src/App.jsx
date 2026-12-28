@@ -1,36 +1,55 @@
-import { Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Footer from './components/Footer';
 import Home from './pages/Home';
-import Profile from './pages/Profile';
-import Academic from './pages/Academic';
-import Teachers from './pages/Teachers';
-import Achievements from './pages/Achievements';
-import News from './pages/News';
-import NewsDetail from './pages/NewsDetail';
-import Gallery from './pages/Gallery';
-import Contact from './pages/Contact';
+import ProfilSectionPage from './pages/ProfilSectionPage';
+import {
+  AgendaPage,
+  ContactPage,
+  NewsDetailPage,
+  NewsPage,
+} from './pages/PublicPages';
+
+function ExternalAdminRedirect() {
+  useEffect(() => {
+    const baseUrl = (
+      import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
+    ).replace(/\/$/, '');
+    window.location.replace(`${baseUrl}/admin/`);
+  }, []);
+
+  return (
+    <div className="container" style={{ padding: '48px 0' }}>
+      Mengalihkan ke panel admin...
+    </div>
+  );
+}
 
 export default function App() {
-  return (
-    <>
-      <Navbar />
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
 
-      <main className="app-main">
+  return (
+    <div className="site-shell">
+      <Navbar />
+      <main className={`site-main ${isHome ? 'site-main--home' : ''}`}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/profil" element={<Profile />} />
-          <Route path="/akademik" element={<Academic />} />
-          <Route path="/guru" element={<Teachers />} />
-          <Route path="/prestasi" element={<Achievements />} />
-          <Route path="/berita" element={<News />} />
-          <Route path="/berita/:slug" element={<NewsDetail />} />
-          <Route path="/galeri" element={<Gallery />} />
-          <Route path="/kontak" element={<Contact />} />
+          <Route path="/profil" element={<ProfilSectionPage />} />
+          <Route path="/profil/:section" element={<ProfilSectionPage />} />
+          <Route path="/berita" element={<NewsPage />} />
+          <Route path="/berita/:slug" element={<NewsDetailPage />} />
+          <Route path="/agenda" element={<AgendaPage />} />
+          <Route path="/kontak" element={<ContactPage />} />
+          <Route path="/admin" element={<ExternalAdminRedirect />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-
-      <Footer />
-    </>
+      <footer className="site-footer">
+        <div className="container">
+          © {new Date().getFullYear()} MI Muhammadiyah Karanganyar
+        </div>
+      </footer>
+    </div>
   );
 }
