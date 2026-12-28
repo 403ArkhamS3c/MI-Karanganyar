@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import { ScrollProgress } from './components/Motion';
 import Home from './pages/Home';
 import ProfilSectionPage from './pages/ProfilSectionPage';
 import {
@@ -47,29 +46,25 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const { pathname } = useLocation();
-  const isHome = pathname === '/';
-  const stageKey = pathname.startsWith('/profil') ? '/profil' : pathname;
-
   return (
     <div className="site-shell">
-      <ScrollProgress />
+      <a href="#konten" className="skip-link">
+        Lewati ke konten utama
+      </a>
       <ScrollToTop />
       <Navbar />
-      <main className={`site-main ${isHome ? 'site-main--home' : ''}`}>
-        <div className="route-stage" key={stageKey}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/profil" element={<ProfilSectionPage />} />
-            <Route path="/profil/:section" element={<ProfilSectionPage />} />
-            <Route path="/berita" element={<NewsPage />} />
-            <Route path="/berita/:slug" element={<NewsDetailPage />} />
-            <Route path="/agenda" element={<AgendaPage />} />
-            <Route path="/kontak" element={<ContactPage />} />
-            <Route path="/admin" element={<ExternalAdminRedirect />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </div>
+      <main id="konten" className="site-main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/profil" element={<ProfilSectionPage />} />
+          <Route path="/profil/:section" element={<ProfilSectionPage />} />
+          <Route path="/berita" element={<NewsPage />} />
+          <Route path="/berita/:slug" element={<NewsDetailPage />} />
+          <Route path="/agenda" element={<AgendaPage />} />
+          <Route path="/kontak" element={<ContactPage />} />
+          <Route path="/admin" element={<ExternalAdminRedirect />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
       <Footer />
     </div>

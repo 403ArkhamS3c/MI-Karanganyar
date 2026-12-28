@@ -1,38 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X } from 'lucide-react';
-
-const LOGO_URL = '/logo-mi.png';
-
-const PROFILE_ITEMS = [
-  { label: 'Selayang Pandang', to: '/profil/selayang-pandang' },
-  { label: 'Visi dan Misi', to: '/profil/visi-misi' },
-  { label: 'Fasilitas Madrasah', to: '/profil/fasilitas' },
-  { label: 'Layanan/Program Madrasah', to: '/profil/layanan-program' },
-  { label: 'Civitas Akademika', to: '/profil/civitas-akademika' },
-];
+import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { PROFILE_MENU_ITEMS } from '../data/siteData';
 
 export default function Navbar() {
   const { pathname } = useLocation();
   const [profileOpen, setProfileOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
 
-  const isHome = pathname === '/';
   const closeMenus = () => {
     setProfileOpen(false);
     setMobileOpen(false);
   };
-
-  useEffect(() => {
-    function onScroll() {
-      setScrolled(window.scrollY > 36);
-    }
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     function handleOutsideClick(event) {
@@ -52,29 +32,31 @@ export default function Navbar() {
   }, []);
 
   const isProfilActive = pathname.startsWith('/profil');
-  const headerClass = [
-    'site-header',
-    !isHome || scrolled ? 'site-header--solid' : 'site-header--transparent',
-    scrolled ? 'is-scrolled' : '',
-    mobileOpen ? 'is-menu-open' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
 
   return (
-    <header className={headerClass}>
+    <header className="site-header">
+      <div className="topbar">
+        <div className="container topbar__inner">
+          <span>Madrasah Ibtidaiyah Muhammadiyah · Karanganyar, Jawa Tengah</span>
+          <div className="topbar__links">
+            <span>Terakreditasi A</span>
+            <Link to="/kontak">Kontak</Link>
+          </div>
+        </div>
+      </div>
+
       <div className="container site-header__inner">
         <Link to="/" className="brand-link" onClick={closeMenus}>
-          <span className="brand-logo-wrap">
-            <img
-              src={LOGO_URL}
-              alt="Logo MI Muhammadiyah Karanganyar"
-              className="brand-logo"
-            />
-          </span>
+          <img
+            src="/logo-mi.png"
+            alt="Logo MI Muhammadiyah Karanganyar"
+            className="brand-logo"
+            width="128"
+            height="128"
+          />
           <span className="brand-text">
-            <span className="brand-text__top">MI Muhammadiyah</span>
-            <span className="brand-text__bottom">Karanganyar</span>
+            <span className="brand-text__name">MI Muhammadiyah</span>
+            <span className="brand-text__place">Karanganyar</span>
           </span>
         </Link>
 
@@ -88,14 +70,17 @@ export default function Navbar() {
           {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
-        <nav aria-label="Navigasi utama" className="site-nav">
-          <ul className={`nav-list ${mobileOpen ? 'open' : ''}`}>
+        <nav
+          aria-label="Navigasi utama"
+          className={`site-nav ${mobileOpen ? 'is-open' : ''}`}
+        >
+          <ul className="nav-list">
             <li>
               <NavLink
                 to="/"
                 end
                 onClick={closeMenus}
-                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
               >
                 Beranda
               </NavLink>
@@ -105,46 +90,39 @@ export default function Navbar() {
               ref={dropdownRef}
               className="nav-dropdown"
               onMouseEnter={() => {
-                if (window.innerWidth > 900) setProfileOpen(true);
+                if (window.innerWidth > 960) setProfileOpen(true);
               }}
               onMouseLeave={() => {
-                if (window.innerWidth > 900) setProfileOpen(false);
+                if (window.innerWidth > 960) setProfileOpen(false);
               }}
             >
               <button
                 type="button"
-                className={`nav-dropdown-btn ${isProfilActive ? 'active' : ''}`}
+                className={`nav-link nav-dropdown-btn ${isProfilActive ? 'is-active' : ''}`}
                 aria-expanded={profileOpen}
-                aria-haspopup="menu"
-                onClick={() => {
-                  if (window.innerWidth > 900) {
-                    setProfileOpen(true);
-                  } else {
-                    setProfileOpen((prev) => !prev);
-                  }
-                }}
+                aria-haspopup="true"
+                onClick={() => setProfileOpen((prev) => !prev)}
               >
                 Profil
                 <ChevronDown
-                  size={15}
+                  size={14}
                   className={profileOpen ? 'chevron is-open' : 'chevron'}
+                  aria-hidden="true"
                 />
               </button>
 
               <div className={`nav-dropdown-menu ${profileOpen ? 'is-open' : ''}`}>
-                <div className="nav-dropdown-menu__label">Tentang Madrasah</div>
-                {PROFILE_ITEMS.map((item, index) => (
+                {PROFILE_MENU_ITEMS.map((item, index) => (
                   <Link
                     key={item.to}
                     to={item.to}
-                    role="menuitem"
                     className="nav-dropdown-item"
                     onClick={closeMenus}
                   >
+                    <span>{item.label}</span>
                     <span className="nav-dropdown-item__num">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    {item.label}
                   </Link>
                 ))}
               </div>
@@ -154,7 +132,7 @@ export default function Navbar() {
               <NavLink
                 to="/berita"
                 onClick={closeMenus}
-                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
               >
                 Berita
               </NavLink>
@@ -164,7 +142,7 @@ export default function Navbar() {
               <NavLink
                 to="/agenda"
                 onClick={closeMenus}
-                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
               >
                 Agenda
               </NavLink>
@@ -174,10 +152,21 @@ export default function Navbar() {
               <NavLink
                 to="/kontak"
                 onClick={closeMenus}
-                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
               >
                 Kontak
               </NavLink>
+            </li>
+
+            <li>
+              <Link
+                to="/berita"
+                className="nav-link nav-link--icon"
+                aria-label="Cari berita"
+                onClick={closeMenus}
+              >
+                <Search size={17} aria-hidden="true" />
+              </Link>
             </li>
           </ul>
         </nav>

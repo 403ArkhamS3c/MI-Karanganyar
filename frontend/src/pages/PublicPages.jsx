@@ -5,20 +5,15 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   Clock,
   ExternalLink,
-  Globe,
-  Mail,
   MapPin,
-  Phone,
   Search,
   Send,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import NewsCard from '../components/NewsCard';
-import { Magnetic, Reveal, SplitText } from '../components/Motion';
 import {
   fetchAgendaList,
   fetchNewsDetail,
@@ -29,6 +24,7 @@ import {
   submitContactMessage,
 } from '../services/api';
 import { formatDate } from '../utils/format';
+import { newsFallbackImage } from '../data/siteData';
 
 /* -------------------------------------------------------------------------- */
 /*                                  BERITA                                    */
@@ -78,14 +74,14 @@ export function NewsPage() {
       <PageHero
         eyebrow="Berita & Pengumuman"
         title="Kabar terbaru dari"
-        accent="madrasah."
+        accent="madrasah"
         description="Informasi prestasi, kegiatan siswa, dan pengumuman resmi MI Muhammadiyah Karanganyar."
       />
 
       <section className="section news-page">
         <div className="container">
           <div className="news-toolbar">
-            <form className="search-pill" onSubmit={submitSearch} role="search">
+            <form className="news-search" onSubmit={submitSearch} role="search">
               <Search size={18} aria-hidden="true" />
               <input
                 type="search"
@@ -94,17 +90,19 @@ export function NewsPage() {
                 placeholder="Cari berita..."
                 aria-label="Cari berita"
               />
-              <button type="submit">Cari</button>
+              <button type="submit" className="btn btn--primary btn--small">
+                Cari
+              </button>
             </form>
 
-            <div className="chip-row" aria-label="Filter kategori berita">
+            <div className="news-filters" aria-label="Filter kategori berita">
               {[{ slug: '', name: 'Semua' }, ...kategoriList].map((item) => {
                 const active = kategori === item.slug;
                 return (
                   <button
                     key={item.slug || 'semua'}
                     type="button"
-                    className={`chip ${active ? 'is-active' : ''}`}
+                    className={`filter-btn ${active ? 'is-active' : ''}`}
                     aria-pressed={active}
                     onClick={() => pilihKategori(item.slug)}
                   >
@@ -115,7 +113,7 @@ export function NewsPage() {
             </div>
           </div>
 
-          <div id="daftar-berita" className="news-results-anchor">
+          <div id="daftar-berita">
             <NewsResults
               key={`${page}|${search}|${kategori}`}
               page={page}
@@ -170,12 +168,15 @@ function NewsResults({ page, search, kategori, onPageChange }) {
 
   if (state.loading) {
     return (
-      <div className="news-skeleton">
-        <div className="skeleton skeleton--block" />
-        <div className="news-skeleton__side">
-          <div className="skeleton skeleton--block" />
-          <div className="skeleton skeleton--block" />
-        </div>
+      <div className="news-skeleton" aria-hidden="true">
+        {[0, 1, 2].map((item) => (
+          <div className="skeleton-card" key={item}>
+            <div className="skeleton skeleton--media" />
+            <div className="skeleton skeleton--line skeleton--short" />
+            <div className="skeleton skeleton--line" />
+            <div className="skeleton skeleton--line skeleton--medium" />
+          </div>
+        ))}
       </div>
     );
   }
@@ -202,28 +203,22 @@ function NewsResults({ page, search, kategori, onPageChange }) {
       </p>
 
       <div className="news-index">
-        <div className="news-index__top">
-          <Reveal className="news-index__feature">
-            <NewsCard item={state.items[0]} variant="featured" />
-          </Reveal>
-
-          {state.items.length > 1 && (
-            <div className="news-index__side">
-              {state.items.slice(1, 3).map((item, idx) => (
-                <Reveal key={item.slug || item.id} delay={80 + idx * 80}>
-                  <NewsCard item={item} variant="compact" />
-                </Reveal>
-              ))}
-            </div>
-          )}
+        <div className="news-index__lead">
+          <NewsCard item={state.items[0]} variant="featured" />
         </div>
 
+        {state.items.length > 1 && (
+          <div className="news-index__side">
+            {state.items.slice(1, 3).map((item) => (
+              <NewsCard key={item.slug || item.id} item={item} variant="compact" />
+            ))}
+          </div>
+        )}
+
         {state.items.length > 3 && (
-          <div className="news-index__more">
-            {state.items.slice(3).map((item, idx) => (
-              <Reveal key={item.slug || item.id} delay={idx * 70}>
-                <NewsCard item={item} variant="grid" />
-              </Reveal>
+          <div className="news-grid">
+            {state.items.slice(3).map((item) => (
+              <NewsCard key={item.slug || item.id} item={item} variant="grid" />
             ))}
           </div>
         )}
@@ -233,11 +228,11 @@ function NewsResults({ page, search, kategori, onPageChange }) {
         <nav className="pagination" aria-label="Navigasi halaman berita">
           <button
             type="button"
-            className="pagination__btn"
+            className="btn btn--outline btn--small"
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
           >
-            <ArrowLeft size={16} aria-hidden="true" />
+            <ArrowLeft size={15} aria-hidden="true" />
             Sebelumnya
           </button>
           <span className="pagination__info">
@@ -245,12 +240,12 @@ function NewsResults({ page, search, kategori, onPageChange }) {
           </span>
           <button
             type="button"
-            className="pagination__btn"
+            className="btn btn--outline btn--small"
             disabled={page >= totalPages}
             onClick={() => onPageChange(page + 1)}
           >
             Berikutnya
-            <ArrowRight size={16} aria-hidden="true" />
+            <ArrowRight size={15} aria-hidden="true" />
           </button>
         </nav>
       )}
@@ -287,7 +282,7 @@ function NewsDetailContent({ slug }) {
 
   if (loading) {
     return (
-      <section className="section page-state">
+      <section className="page-state">
         <div className="container">
           <p className="page-state__text">Memuat artikel...</p>
         </div>
@@ -297,10 +292,10 @@ function NewsDetailContent({ slug }) {
 
   if (!article) {
     return (
-      <section className="section page-state">
+      <section className="page-state">
         <div className="container empty-state">
           <p>Artikel tidak ditemukan.</p>
-          <Link to="/berita" className="btn btn--outline-dark">
+          <Link to="/berita" className="btn btn--outline">
             <ArrowLeft size={16} aria-hidden="true" />
             Kembali ke Berita
           </Link>
@@ -311,64 +306,55 @@ function NewsDetailContent({ slug }) {
 
   const categories = article.categories || [];
   const date = formatDate(article.published_at);
+  const image = article.image || newsFallbackImage(article.slug);
 
   return (
     <article className="article">
-      <header className="article__hero">
-        <div className="article__hero-glow" aria-hidden="true" />
-        <div className="container article__hero-inner">
-          <Reveal className="article__back" variant="fade">
-            <Link to="/berita" className="back-link back-link--light">
-              <ArrowLeft size={16} aria-hidden="true" />
-              Kembali ke Berita
-            </Link>
-          </Reveal>
+      <header className="article__header">
+        <div className="container article__header-inner">
+          <Link to="/berita" className="back-link">
+            <ArrowLeft size={16} aria-hidden="true" />
+            Berita
+          </Link>
 
-          <Reveal className="article__meta" delay={60} variant="fade">
-            {categories.map((category) => (
-              <span key={category.slug || category.id} className="chip chip--static">
-                {category.name}
-              </span>
-            ))}
-            {date && (
-              <span className="article__date">
-                <Clock size={15} aria-hidden="true" />
-                {date}
-              </span>
-            )}
-          </Reveal>
+          <p className="kicker">
+            {categories.length > 0
+              ? categories.map((category) => category.name).join(' · ')
+              : 'Berita Madrasah'}
+          </p>
 
-          <h1 className="article__title">
-            <SplitText text={article.title || 'Berita Madrasah'} />
-          </h1>
+          <h1 className="article__title">{article.title || 'Berita Madrasah'}</h1>
 
-          {article.excerpt && (
-            <Reveal as="p" className="article__excerpt" delay={140}>
-              {article.excerpt}
-            </Reveal>
+          {article.excerpt && <p className="article__excerpt">{article.excerpt}</p>}
+
+          {date && (
+            <p className="article__date">
+              <Clock size={15} aria-hidden="true" />
+              {date}
+            </p>
           )}
         </div>
       </header>
 
       <div className="container article__layout">
-        {article.image && (
-          <Reveal className="article__media">
-            <img src={article.image} alt={article.title || 'Gambar berita'} />
-          </Reveal>
+        {image && (
+          <figure className="article__media">
+            <img src={image} alt={article.title || 'Gambar berita'} />
+          </figure>
         )}
 
-        <Reveal as="div" className="article__content article-md" delay={80}>
+        <div className="article__content article-md">
           <ReactMarkdown>
             {article.content || article.body || article.summary || ''}
           </ReactMarkdown>
-        </Reveal>
+        </div>
 
-        <div className="article__footer">
-          <Link to="/berita" className="btn btn--outline-dark">
+        <footer className="article__footer">
+          <Link to="/berita" className="btn btn--outline">
             <ArrowLeft size={16} aria-hidden="true" />
             Kembali ke daftar berita
           </Link>
-        </div>
+        </footer>
       </div>
     </article>
   );
@@ -412,7 +398,7 @@ export function AgendaPage() {
       <PageHero
         eyebrow="Jadwal & Kegiatan"
         title="Agenda"
-        accent="mendatang."
+        accent="mendatang"
         description="Ikuti rangkaian kegiatan, penilaian, dan momen penting MI Muhammadiyah Karanganyar."
       />
 
@@ -427,59 +413,48 @@ export function AgendaPage() {
             </div>
           ) : (
             <div className="agenda-timeline">
-              {items.map((item, idx) => {
+              {items.map((item, index) => {
                 const parts = dateParts(item.start_time);
                 return (
-                  <Reveal
-                    as="article"
-                    key={item.id || idx}
-                    className="timeline-item"
-                    delay={idx * 70}
-                  >
-                    <div className="timeline-item__rail" aria-hidden="true">
-                      <span className="timeline-item__dot" />
+                  <article className="agenda-entry" key={item.id || index}>
+                    <div className="agenda-entry__date" aria-hidden="true">
+                      <span className="agenda-entry__day">{parts.day}</span>
+                      <span className="agenda-entry__month">{parts.month}</span>
+                      <span className="agenda-entry__year">{parts.year}</span>
                     </div>
-                    <div className="timeline-item__date">
-                      <span className="timeline-item__day">{parts.day}</span>
-                      <span className="timeline-item__month">{parts.month}</span>
-                      <span className="timeline-item__year">{parts.year}</span>
-                    </div>
-                    <div className="timeline-item__body">
-                      <span className="timeline-item__index">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
+                    <div className="agenda-entry__body">
                       <h2>{item.title || item.name}</h2>
-                      <div className="timeline-item__meta">
-                        {item.location && (
-                          <span>
-                            <MapPin size={15} aria-hidden="true" />
-                            {item.location}
-                          </span>
-                        )}
-                        {item.date && (
-                          <span>
-                            <Clock size={15} aria-hidden="true" />
-                            {item.date}
-                          </span>
-                        )}
-                      </div>
+                      {(item.location || item.date) && (
+                        <div className="agenda-entry__meta">
+                          {item.location && (
+                            <span>
+                              <MapPin size={15} aria-hidden="true" />
+                              {item.location}
+                            </span>
+                          )}
+                          {item.date && (
+                            <span>
+                              <Clock size={15} aria-hidden="true" />
+                              {item.date}
+                            </span>
+                          )}
+                        </div>
+                      )}
                       {item.description && <p>{item.description}</p>}
                     </div>
-                  </Reveal>
+                  </article>
                 );
               })}
             </div>
           )}
 
-          <Reveal className="agenda-page__cta" delay={100}>
+          <div className="agenda-page__cta">
             <p>Ingin tahu lebih lanjut atau mendaftar kegiatan madrasah?</p>
-            <Magnetic>
-              <Link to="/kontak" className="btn btn--rose">
-                Hubungi Kami
-                <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
-            </Magnetic>
-          </Reveal>
+            <Link to="/kontak" className="btn btn--primary">
+              Hubungi Kami
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
     </>
@@ -565,99 +540,65 @@ export function ContactPage() {
     <>
       <PageHero
         eyebrow="Kontak & PPDB"
-        title="Mari"
-        accent="terhubung."
+        title="Hubungi"
+        accent="MI Muhammadiyah Karanganyar"
         description="Sampaikan pertanyaan, masukan, atau kebutuhan informasi penerimaan peserta didik baru kepada kami."
       />
 
       <section className="section contact-page">
         <div className="container contact-layout">
           <div className="contact-info">
-            <Reveal>
-              <p className="eyebrow">
-                <span className="eyebrow__line" aria-hidden="true" />
-                Informasi Madrasah
-              </p>
-              <h2 className="contact-info__title">
-                Kunjungi atau <em>hubungi</em> kami
-              </h2>
-            </Reveal>
+            <p className="kicker">Informasi Madrasah</p>
+            <h2 className="section-title">Kunjungi atau hubungi kami</h2>
 
-            <div className="contact-cards">
-              <Reveal className="contact-tile" delay={80}>
-                <span className="contact-tile__icon" aria-hidden="true">
-                  <MapPin size={20} />
-                </span>
-                <div>
-                  <span className="contact-tile__label">Alamat</span>
-                  <p>{contactInfo.address}</p>
-                </div>
-              </Reveal>
-              <Reveal className="contact-tile" delay={140}>
-                <span className="contact-tile__icon" aria-hidden="true">
-                  <Phone size={20} />
-                </span>
-                <div>
-                  <span className="contact-tile__label">Telepon</span>
-                  <p>
-                    <a href={`tel:${contactInfo.phone}`}>{contactInfo.phone}</a>
-                  </p>
-                </div>
-              </Reveal>
-              <Reveal className="contact-tile" delay={200}>
-                <span className="contact-tile__icon" aria-hidden="true">
-                  <Mail size={20} />
-                </span>
-                <div>
-                  <span className="contact-tile__label">Email</span>
-                  <p>
-                    <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
-                  </p>
-                </div>
-              </Reveal>
-              <Reveal className="contact-tile" delay={260}>
-                <span className="contact-tile__icon" aria-hidden="true">
-                  <Globe size={20} />
-                </span>
-                <div>
-                  <span className="contact-tile__label">Website</span>
-                  <p>
-                    <a
-                      href={contactInfo.website}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {contactInfo.website}
-                    </a>
-                  </p>
-                </div>
-              </Reveal>
-            </div>
+            <dl className="contact-list">
+              <div>
+                <dt>Alamat</dt>
+                <dd>{contactInfo.address}</dd>
+              </div>
+              <div>
+                <dt>Telepon</dt>
+                <dd>
+                  <a href={`tel:${contactInfo.phone}`}>{contactInfo.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={contactInfo.website} target="_blank" rel="noreferrer">
+                    {contactInfo.website}
+                  </a>
+                </dd>
+              </div>
+            </dl>
 
             {agenda.length > 0 && (
-              <Reveal className="contact-aside-card" delay={120}>
-                <h3>Agenda Terdekat</h3>
-                <ul className="contact-agenda">
-                  {agenda.slice(0, 3).map((item, idx) => (
-                    <li key={item.id || idx}>
-                      <span className="contact-agenda__dot" aria-hidden="true" />
-                      <div>
-                        <strong>{item.title}</strong>
-                        <small>
-                          {item.date}
-                          {item.location ? ` · ${item.location}` : ''}
-                        </small>
-                      </div>
+              <div className="contact-aside">
+                <h3>Agenda terdekat</h3>
+                <ul>
+                  {agenda.slice(0, 3).map((item, index) => (
+                    <li key={item.id || index}>
+                      <strong>{item.title}</strong>
+                      <small>
+                        {item.date}
+                        {item.location ? ` · ${item.location}` : ''}
+                      </small>
                     </li>
                   ))}
                 </ul>
-              </Reveal>
+              </div>
             )}
 
             {tautan.length > 0 && (
-              <Reveal className="contact-aside-card" delay={160}>
-                <h3>Tautan Terkait</h3>
-                <ul className="contact-links">
+              <div className="contact-aside">
+                <h3>Tautan terkait</h3>
+                <ul>
                   {tautan.slice(0, 5).map((item) => (
                     <li key={item.id || item.url}>
                       <a href={item.url} target="_blank" rel="noreferrer">
@@ -667,14 +608,14 @@ export function ContactPage() {
                     </li>
                   ))}
                 </ul>
-              </Reveal>
+              </div>
             )}
           </div>
 
-          <Reveal className="contact-form-wrap" delay={100}>
+          <div className="contact-form-wrap">
             <div className="contact-form-head">
-              <span className="contact-form-kicker">Formulir Pesan</span>
-              <h2>Kirim pesan kepada kami</h2>
+              <p className="kicker">Formulir Pesan</p>
+              <h2 className="section-title">Kirim pesan kepada kami</h2>
               <p>
                 Isi data di bawah ini, tim kami akan membalas pesan Anda secepatnya.
               </p>
@@ -688,6 +629,7 @@ export function ContactPage() {
                   name="name"
                   type="text"
                   required
+                  autoComplete="name"
                   placeholder="Nama lengkap"
                   value={form.name}
                   onChange={ubahField}
@@ -701,6 +643,7 @@ export function ContactPage() {
                   name="email"
                   type="email"
                   required
+                  autoComplete="email"
                   placeholder="nama@email.com"
                   value={form.email}
                   onChange={ubahField}
@@ -733,16 +676,14 @@ export function ContactPage() {
                 />
               </div>
 
-              <Magnetic strength={6}>
-                <button
-                  type="submit"
-                  className="btn btn--rose contact-submit"
-                  disabled={submitting}
-                >
-                  {submitting ? 'Mengirim...' : 'Kirim Pesan'}
-                  <Send size={17} aria-hidden="true" />
-                </button>
-              </Magnetic>
+              <button
+                type="submit"
+                className="btn btn--primary contact-submit"
+                disabled={submitting}
+              >
+                {submitting ? 'Mengirim...' : 'Kirim Pesan'}
+                <Send size={16} aria-hidden="true" />
+              </button>
 
               {status.text && (
                 <div
@@ -758,7 +699,7 @@ export function ContactPage() {
                 </div>
               )}
             </form>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

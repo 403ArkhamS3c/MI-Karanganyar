@@ -1,85 +1,98 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play } from 'lucide-react';
-import { Reveal } from './Motion';
+import { ArrowRight } from 'lucide-react';
 
-export default function WhySection({ embedUrl }) {
+export default function WhySection({ embedUrl, profile }) {
+  const principalName = profile?.headmaster || 'Sartini, S.Pd., M.Pd.';
+  const foundedYear = profile?.founded_date
+    ? new Date(profile.founded_date).getFullYear()
+    : 1974;
+
   return (
-    <section className="section why" id="tentang">
-      <div className="why__pattern" aria-hidden="true" />
+    <section className="section about" id="tentang">
       <div className="container">
-        <div className="why__layout">
-          <div className="why__lead">
-            <Reveal className="eyebrow" variant="fade">
-              <span className="eyebrow__line" aria-hidden="true" />
-              Tentang Madrasah
-            </Reveal>
-            <Reveal as="h2" className="why__title" delay={80}>
-              Kenapa harus
-              <em> MI Muhammadiyah</em>
-              <br />
-              Karanganyar?
-            </Reveal>
-            <Reveal className="why__index" delay={160} variant="fade">
-              <span>01</span>
-              <span className="why__index-line" aria-hidden="true" />
-              <span className="why__index-total">04</span>
-            </Reveal>
-          </div>
-
-          <div className="why__body">
-            <Reveal as="p" className="why__para why__para--lead" delay={100}>
+        <div className="about__layout">
+          <div className="about__main">
+            <p className="kicker">Tentang Madrasah</p>
+            <h2 className="section-title">
+              Madrasah yang tumbuh dari tradisi dan kepercayaan.
+            </h2>
+            <p className="about__lead">
               Keberadaan MI Muhammadiyah Karanganyar sebagai salah satu amal
-              usaha Muhammadiyah di samping Amal Usaha-amal usaha yang lain. MI
-              Muhammadiyah Karanganyar bukanlah merupakan produk warisan yang
-              sudah matang dan tinggal menikmati, namun merupakan hasil
-              perjuangan yang gigih, dan hasil kerja yang dilakukan
-              persyarikatan dengan tenaga pendidiknya dilandasi dengan ikhlas,
-              penuh dedikasi, tanggung jawab dan selalu menjunjung tinggi
-              cita-cita persyarikatan.
-            </Reveal>
-
-            <Reveal as="p" className="why__para" delay={180}>
+              usaha Muhammadiyah merupakan hasil perjuangan yang gigih dan kerja
+              bersama tenaga pendidik yang dilandasi ikhlas, dedikasi, dan
+              tanggung jawab.
+            </p>
+            <p>
               Saat ini kehadiran Madrasah Ibtidaiyah Muhammadiyah (MIM)
               Karanganyar telah memberi citra positif terhadap perkembangan
-              pendidikan Islam di Kabupaten Karanganyar. Kendati tanpa tambahan
-              label Sekolah Unggulan atau sejenisnya, madrasah ini telah mampu
-              menampakkan citranya sebagai lembaga pendidikan Islam yang
-              mengutamakan kualitas.
-            </Reveal>
-
-            <Reveal delay={260}>
-              <Link to="/profil/selayang-pandang" className="text-link">
-                Lebih lengkap tentang MIM Karanganyar
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </Reveal>
+              pendidikan Islam di Kabupaten Karanganyar. Tanpa tambahan label
+              sekolah unggulan, madrasah ini menampakkan citranya sebagai
+              lembaga pendidikan Islam yang mengutamakan kualitas.
+            </p>
+            <p>
+              Berada di pusat kota Karanganyar dengan lingkungan pendidikan yang
+              kondusif, lahan yang luas, dan bangunan yang representatif, MI
+              Muhammadiyah Karanganyar mendukung berjalannya pendidikan yang
+              berkualitas serta pembinaan prestasi akademik dan non-akademik.
+            </p>
+            <Link to="/profil/selayang-pandang" className="text-link">
+              Selengkapnya tentang MI Muhammadiyah Karanganyar
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
+
+          <aside className="about__aside" aria-label="Kepala Madrasah dan fakta singkat">
+            <figure className="principal">
+              <img
+                src="/kepala-madrasah.jpg"
+                alt={`${principalName}, Kepala MI Muhammadiyah Karanganyar`}
+                width="225"
+                height="300"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>{principalName}</strong>
+                <span>Kepala Madrasah · Periode 2025–2029</span>
+              </figcaption>
+            </figure>
+
+            <dl className="about__facts">
+              <div>
+                <dt>Berdiri</dt>
+                <dd>1 Januari {foundedYear}</dd>
+              </div>
+              <div>
+                <dt>Akreditasi</dt>
+                <dd>{profile?.accreditation || 'A'}</dd>
+              </div>
+              <div>
+                <dt>Lokasi</dt>
+                <dd>Karanganyar, Jawa Tengah</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
 
         {embedUrl && (
-          <Reveal className="why__video-wrap" delay={120}>
-            <div className="why__video-frame">
-              <div className="video-embed-frame">
-                <iframe
-                  src={embedUrl}
-                  title="Video Profil MI Muhammadiyah Karanganyar Tahun 2026"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              </div>
+          <div className="about__video">
+            <div>
+              <p className="kicker">Video Profil</p>
+              <p className="about__video-note">
+                Dokumentasi singkat tentang lingkungan dan kegiatan MI
+                Muhammadiyah Karanganyar.
+              </p>
             </div>
-            <div className="why__video-badge">
-              <span className="why__video-icon" aria-hidden="true">
-                <Play size={18} fill="currentColor" />
-              </span>
-              <span>
-                <small>Video Profil</small>
-                <strong>MI Muhammadiyah Karanganyar</strong>
-              </span>
+            <div className="video-frame">
+              <iframe
+                src={embedUrl}
+                title="Video Profil MI Muhammadiyah Karanganyar"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
             </div>
-          </Reveal>
+          </div>
         )}
       </div>
     </section>

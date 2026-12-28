@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import { formatDate, truncate } from '../utils/format';
+import { newsFallbackImage } from '../data/siteData';
 
 export default function NewsCard({ item, variant = 'grid' }) {
   const slug = item?.slug || '';
@@ -9,41 +9,29 @@ export default function NewsCard({ item, variant = 'grid' }) {
   const date = formatDate(item?.published_at);
   const categories = item?.categories || [];
   const category = categories[0]?.name || item?.category || 'Berita';
-  const image = item?.image || '';
+  const image = item?.image || newsFallbackImage(slug);
+  const isFeatured = variant === 'featured';
+  const isCompact = variant === 'compact';
 
   const content = (
     <>
-      <div className="news-card__media">
-        {image ? (
+      {image && (
+        <div className="news-card__media">
           <img src={image} alt="" loading="lazy" />
-        ) : (
-          <div className="news-card__fallback" aria-hidden="true">
-            <span>MI</span>
-            <small>KARANGANYAR</small>
-          </div>
-        )}
-        <span className="news-card__tag">{category}</span>
-      </div>
-      <div className="news-card__body">
-        <div className="news-card__meta">
-          {date && <span>{date}</span>}
-          {categories.length > 1 && (
-            <span className="news-card__extra-cat">
-              {categories
-                .slice(1, 3)
-                .map((c) => c.name)
-                .join(' · ')}
-            </span>
-          )}
         </div>
-        <h3>{title}</h3>
+      )}
+      <div className="news-card__body">
+        <p className="news-card__meta">
+          <span className="news-card__category">{category}</span>
+          {date && <span>{date}</span>}
+        </p>
+        <h3 className="news-card__title">{title}</h3>
         {excerpt && (
-          <p>{truncate(excerpt, variant === 'featured' ? 190 : 125)}</p>
+          <p className="news-card__excerpt">
+            {truncate(excerpt, isFeatured ? 240 : 120)}
+          </p>
         )}
-        <span className="news-card__more">
-          Baca selengkapnya
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </span>
+        {isFeatured && <span className="news-card__more">Baca selengkapnya</span>}
       </div>
     </>
   );
@@ -51,11 +39,16 @@ export default function NewsCard({ item, variant = 'grid' }) {
   return (
     <article className={`news-card news-card--${variant}`}>
       {slug ? (
-        <Link to={`/berita/${slug}`} className="news-card__link">
+        <Link
+          to={`/berita/${slug}`}
+          className={`news-card__link ${image && isCompact ? 'has-media' : ''}`}
+        >
           {content}
         </Link>
       ) : (
-        <div className="news-card__link">{content}</div>
+        <div className={`news-card__link ${image && isCompact ? 'has-media' : ''}`}>
+          {content}
+        </div>
       )}
     </article>
   );
