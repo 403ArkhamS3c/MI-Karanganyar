@@ -481,7 +481,7 @@ export const EKSTRAKURIKULER = [
 
 /**
  * Galeri unggulan ekstrakurikuler untuk landing page (8 kategori foto).
- * Foto dari dokumentasi kegiatan 2025-2026 (mimkra.sch.id, dikompres WebP).
+ * Foto resmi dari homepage mimkra.sch.id (image accordion), dikompres WebP 16:10.
  */
 export const EKTRA_GALLERY = [
   {

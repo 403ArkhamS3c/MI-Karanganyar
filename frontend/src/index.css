@@ -3174,6 +3174,8 @@ a {
 .ekstra-accordion__panel-inner img {
   width: 100%;
   aspect-ratio: 16 / 10;
+  height: auto;
+  max-height: 320px;
   object-fit: cover;
   display: block;
   border-radius: var(--radius);
