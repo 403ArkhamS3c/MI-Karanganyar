@@ -126,7 +126,6 @@ export default function Home() {
   const [agendas, setAgendas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pmbmSlideIndex, setPmbmSlideIndex] = useState(null);
-  const [ekstraSlide, setEkstraSlide] = useState(0);
 
   const pmbmOpen = pmbmSlideIndex !== null;
 
@@ -367,93 +366,41 @@ export default function Home() {
           <div className="section-head">
             <div>
               <p className="kicker">Pengembangan Diri</p>
-              <h2 className="section-title">32 Ekstrakurikuler</h2>
             </div>
-            <p className="section-lead">
-              Dari seni, agama, olahraga, akademis, hingga kepemimpinan — siswa
-              bebas memilih sesuai minat dan bakatnya.
+          </div>
+
+          <div className="ekstra-hero">
+            <h2 className="ekstra-hero__title">
+              Ekstra&shy;kurikuler
+            </h2>
+            <p className="ekstra-hero__lead">
+              32 cabang kegiatan untuk menumbuhkan bakat, minat, dan
+              karakter siswa di luar kelas.
             </p>
           </div>
 
-          <div className="ekstra-carousel">
-            <div className="ekstra-carousel__viewport">
-              <div
-                className="ekstra-carousel__track"
-                style={{ transform: `translateX(-${ekstraSlide * 100}%)` }}
+          <div className="ekstra-mosaic">
+            {EKTRA_GALLERY.map((item) => (
+              <article
+                className={`ekstra-mosaic__card ekstra-mosaic__card--${item.slug}`}
+                key={item.slug}
               >
-                {EKTRA_GALLERY.map((item) => (
-                  <article
-                    className="ekstra-card"
-                    key={item.slug}
-                  >
-                    <div className="ekstra-card__media">
-                      <img
-                        src={item.image}
-                        alt={item.alt}
-                        loading="lazy"
-                        width="1024"
-                        height="640"
-                      />
-                      <span className="ekstra-card__badge">{item.bidang}</span>
-                    </div>
-                    <div className="ekstra-card__body">
-                      <h3>{item.nama}</h3>
-                      <p>{item.deskripsi}</p>
-                      <span className="ekstra-card__kelas">
-                        Kelas {item.kelas}
-                      </span>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <div className="ekstra-carousel__controls">
-              <button
-                type="button"
-                className="ekstra-carousel__btn"
-                onClick={() =>
-                  setEkstraSlide((i) => Math.max(0, i - 1))
-                }
-                disabled={ekstraSlide === 0}
-                aria-label="Kartu sebelumnya"
-              >
-                <ChevronLeft size={18} aria-hidden="true" />
-              </button>
-
-              <div
-                className="ekstra-carousel__dots"
-                role="group"
-                aria-label="Posisi kartu"
-              >
-                {EKTRA_GALLERY.map((item, index) => (
-                  <button
-                    key={item.slug}
-                    type="button"
-                    className={`ekstra-carousel__dot ${
-                      ekstraSlide === index ? 'is-active' : ''
-                    }`}
-                    aria-label={`Ke kartu ${index + 1}`}
-                    aria-current={ekstraSlide === index}
-                    onClick={() => setEkstraSlide(index)}
-                  />
-                ))}
-              </div>
-
-              <button
-                type="button"
-                className="ekstra-carousel__btn"
-                onClick={() =>
-                  setEkstraSlide((i) =>
-                    Math.min(EKTRA_GALLERY.length - 1, i + 1)
-                  )
-                }
-                disabled={ekstraSlide === EKTRA_GALLERY.length - 1}
-                aria-label="Kartu berikutnya"
-              >
-                <ChevronRight size={18} aria-hidden="true" />
-              </button>
-            </div>
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                  width="1024"
+                  height="640"
+                />
+                <div className="ekstra-mosaic__overlay">
+                  <span className="ekstra-mosaic__badge">{item.bidang}</span>
+                  <h3>{item.nama}</h3>
+                  <span className="ekstra-mosaic__kelas">
+                    Kelas {item.kelas}
+                  </span>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
