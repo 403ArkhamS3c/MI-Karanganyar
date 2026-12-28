@@ -428,6 +428,15 @@ a {
   position: relative;
 }
 
+.nav-dropdown::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
 .nav-dropdown .chevron {
   transition: transform 0.15s ease;
 }
@@ -481,12 +490,6 @@ a {
   border-left-color: var(--blue);
   background: var(--paper);
   color: var(--navy);
-}
-
-.nav-dropdown-item__num {
-  color: var(--muted);
-  font-family: var(--font-display);
-  font-size: 12px;
 }
 
 .mobile-toggle {

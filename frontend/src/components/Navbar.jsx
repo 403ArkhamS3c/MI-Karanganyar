@@ -90,10 +90,14 @@ export default function Navbar() {
               ref={dropdownRef}
               className="nav-dropdown"
               onMouseEnter={() => {
-                if (window.innerWidth > 960) setProfileOpen(true);
+                if (window.matchMedia('(min-width: 961px)').matches) {
+                  setProfileOpen(true);
+                }
               }}
               onMouseLeave={() => {
-                if (window.innerWidth > 960) setProfileOpen(false);
+                if (window.matchMedia('(min-width: 961px)').matches) {
+                  setProfileOpen(false);
+                }
               }}
             >
               <button
@@ -112,7 +116,7 @@ export default function Navbar() {
               </button>
 
               <div className={`nav-dropdown-menu ${profileOpen ? 'is-open' : ''}`}>
-                {PROFILE_MENU_ITEMS.map((item, index) => (
+                {PROFILE_MENU_ITEMS.map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
@@ -120,9 +124,6 @@ export default function Navbar() {
                     onClick={closeMenus}
                   >
                     <span>{item.label}</span>
-                    <span className="nav-dropdown-item__num">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
                   </Link>
                 ))}
               </div>
