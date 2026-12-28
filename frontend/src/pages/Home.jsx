@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   MapPin,
@@ -127,9 +126,7 @@ export default function Home() {
   const [agendas, setAgendas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pmbmSlideIndex, setPmbmSlideIndex] = useState(null);
-  const [openEkstra, setOpenEkstra] = useState(
-    EKTRA_GALLERY[0]?.slug ?? null
-  );
+  const [ekstraSlide, setEkstraSlide] = useState(0);
 
   const pmbmOpen = pmbmSlideIndex !== null;
 
@@ -378,69 +375,85 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="ekstra-accordion">
-            {EKTRA_GALLERY.map((item, index) => {
-              const isOpen = openEkstra === item.slug;
-              return (
-                <article
-                  className={`ekstra-accordion__item ${
-                    isOpen ? 'is-open' : ''
-                  }`}
-                  key={item.slug}
-                >
-                  <h3>
-                    <button
-                      type="button"
-                      className="ekstra-accordion__head"
-                      aria-expanded={isOpen}
-                      aria-controls={`ekstra-panel-${item.slug}`}
-                      id={`ekstra-head-${item.slug}`}
-                      onClick={() =>
-                        setOpenEkstra(isOpen ? null : item.slug)
-                      }
-                    >
-                      <span className="ekstra-accordion__num">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="ekstra-accordion__name">
-                        {item.nama}
-                      </span>
-                      <span className="ekstra-accordion__bidang">
-                        {item.bidang}
-                      </span>
-                      <ChevronDown
-                        size={18}
-                        aria-hidden="true"
-                        className="ekstra-accordion__chevron"
-                      />
-                    </button>
-                  </h3>
-                  <div
-                    className="ekstra-accordion__panel"
-                    id={`ekstra-panel-${item.slug}`}
-                    role="region"
-                    aria-labelledby={`ekstra-head-${item.slug}`}
-                    hidden={!isOpen}
+          <div className="ekstra-carousel">
+            <div className="ekstra-carousel__viewport">
+              <div
+                className="ekstra-carousel__track"
+                style={{ transform: `translateX(-${ekstraSlide * 100}%)` }}
+              >
+                {EKTRA_GALLERY.map((item) => (
+                  <article
+                    className="ekstra-card"
+                    key={item.slug}
                   >
-                    <div className="ekstra-accordion__panel-inner">
+                    <div className="ekstra-card__media">
                       <img
                         src={item.image}
                         alt={item.alt}
                         loading="lazy"
                         width="1024"
-                        height="768"
+                        height="640"
                       />
-                      <div className="ekstra-accordion__info">
-                        <p>{item.deskripsi}</p>
-                        <span className="ekstra-accordion__kelas">
-                          Kelas {item.kelas}
-                        </span>
-                      </div>
+                      <span className="ekstra-card__badge">{item.bidang}</span>
                     </div>
-                  </div>
-                </article>
-              );
-            })}
+                    <div className="ekstra-card__body">
+                      <h3>{item.nama}</h3>
+                      <p>{item.deskripsi}</p>
+                      <span className="ekstra-card__kelas">
+                        Kelas {item.kelas}
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="ekstra-carousel__controls">
+              <button
+                type="button"
+                className="ekstra-carousel__btn"
+                onClick={() =>
+                  setEkstraSlide((i) => Math.max(0, i - 1))
+                }
+                disabled={ekstraSlide === 0}
+                aria-label="Kartu sebelumnya"
+              >
+                <ChevronLeft size={18} aria-hidden="true" />
+              </button>
+
+              <div
+                className="ekstra-carousel__dots"
+                role="group"
+                aria-label="Posisi kartu"
+              >
+                {EKTRA_GALLERY.map((item, index) => (
+                  <button
+                    key={item.slug}
+                    type="button"
+                    className={`ekstra-carousel__dot ${
+                      ekstraSlide === index ? 'is-active' : ''
+                    }`}
+                    aria-label={`Ke kartu ${index + 1}`}
+                    aria-current={ekstraSlide === index}
+                    onClick={() => setEkstraSlide(index)}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="ekstra-carousel__btn"
+                onClick={() =>
+                  setEkstraSlide((i) =>
+                    Math.min(EKTRA_GALLERY.length - 1, i + 1)
+                  )
+                }
+                disabled={ekstraSlide === EKTRA_GALLERY.length - 1}
+                aria-label="Kartu berikutnya"
+              >
+                <ChevronRight size={18} aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
