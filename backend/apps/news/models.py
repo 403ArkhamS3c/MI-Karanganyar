@@ -60,7 +60,10 @@ class News(models.Model):
         Category, verbose_name="Kategori", blank=True, related_name="news"
     )
     source_url = models.URLField(
-        "Tautan sumber", blank=True, help_text="Tautan asli postingan (opsional)."
+        "Tautan sumber",
+        blank=True,
+        max_length=500,
+        help_text="Tautan asli postingan (opsional).",
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
