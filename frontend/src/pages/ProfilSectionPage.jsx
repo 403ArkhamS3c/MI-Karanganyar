@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import PageHero from '../components/PageHero';
+import { FASILITAS_TAMBAHAN } from '../data/siteData';
 import { fetchProfileOverview } from '../services/api';
 import { initials } from '../utils/format';
 
@@ -276,7 +277,20 @@ export default function ProfilSectionPage() {
     }
 
     if (activeSection === 'fasilitas') {
-      if (!Array.isArray(facilities) || facilities.length === 0) {
+      const apiItems = (Array.isArray(facilities) ? facilities : []).map(
+        (item, index) => ({
+          id: item.id || `api-${index}`,
+          name: item.title || item.name,
+          description: cleanDescription(item.description || ''),
+        })
+      );
+      const items = [
+        ...apiItems.filter(
+          (item) => item.name && !/fasilitas madrasah/i.test(item.name)
+        ),
+        ...FASILITAS_TAMBAHAN,
+      ];
+      if (items.length === 0) {
         return (
           <p className="profile-empty">
             Belum ada data fasilitas di panel admin.
@@ -285,20 +299,17 @@ export default function ProfilSectionPage() {
       }
       return (
         <div className="profile-list">
-          {facilities.map((item, index) => {
-            const description = cleanDescription(item.description || '');
-            return (
-              <article className="profile-list__item" key={item.id || index}>
-                <span className="profile-list__num">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3>{item.title || item.name}</h3>
-                  {description && <p>{description}</p>}
-                </div>
-              </article>
-            );
-          })}
+          {items.map((item, index) => (
+            <article className="profile-list__item" key={item.id || index}>
+              <span className="profile-list__num">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3>{item.name}</h3>
+                {item.description && <p>{item.description}</p>}
+              </div>
+            </article>
+          ))}
         </div>
       );
     }

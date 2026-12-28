@@ -12,6 +12,10 @@ import Hero from '../components/Hero';
 import WhySection from '../components/WhySection';
 import NewsCard from '../components/NewsCard';
 import {
+  EKSTRAKURIKULER,
+  PRESTASI_HIGHLIGHTS,
+} from '../data/siteData';
+import {
   fetchAgendaList,
   fetchNewsList,
   fetchProfileOverview,
@@ -308,6 +312,77 @@ export default function Home() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Prestasi Siswa */}
+      <section className="section prestasi" id="prestasi">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="kicker">Capaian Siswa</p>
+              <h2 className="section-title">Prestasi &amp; Juara</h2>
+            </div>
+            <p className="section-lead">
+              Medali emas, perak, perunggu, dan juara 1 yang diraih siswa pada
+              Tahun Pelajaran 2024/2025.
+            </p>
+          </div>
+
+          <div className="prestasi-marquee" aria-hidden="true">
+            {[0, 1].map((dup) => (
+              <div className="prestasi-track" key={dup}>
+                {PRESTASI_HIGHLIGHTS.slice(0, 24).map((item, index) => (
+                  <article className="prestasi-card" key={`${dup}-${index}`}>
+                    <span className="prestasi-card__medal">
+                      {item.prestasi.startsWith('Medali Emas')
+                        ? '🥇'
+                        : item.prestasi.startsWith('Medali Perak')
+                          ? '🥈'
+                          : item.prestasi.startsWith('Medali Perunggu')
+                            ? '🥉'
+                            : '🏆'}
+                    </span>
+                    <h3>{item.prestasi}</h3>
+                    <p>
+                      {item.nama} · Kelas {item.kelas}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <p className="prestasi-note">
+            dan <strong>{PRESTASI_HIGHLIGHTS.length - 24}+ prestasi</strong> lainnya
+            pada Tahun Pelajaran 2024/2025.
+          </p>
+        </div>
+      </section>
+
+      {/* Ekstrakurikuler */}
+      <section className="section ekstra" id="ekstrakurikuler">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="kicker">Pengembangan Diri</p>
+              <h2 className="section-title">32 Ekstrakurikuler</h2>
+            </div>
+            <p className="section-lead">
+              Dari seni, agama, olahraga, akademis, hingga kepemimpinan — siswa
+              bebas memilih sesuai minat dan bakatnya.
+            </p>
+          </div>
+
+          <div className="ekstra-grid">
+            {EKSTRAKURIKULER.map((item) => (
+              <article className="ekstra-chip" key={item.nama}>
+                <span className="ekstra-chip__bidang">{item.bidang}</span>
+                <h3>{item.nama}</h3>
+                <span className="ekstra-chip__kelas">Kelas {item.kelas}</span>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
