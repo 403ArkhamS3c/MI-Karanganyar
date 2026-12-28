@@ -50,9 +50,9 @@ Django Admin tersedia di `/admin/`.
 uv run python manage.py test tests
 ```
 
-37 pengujian API (daftar berita, draft, pencarian, pagination 6/halaman,
-401/403 kelola, login JWT, pesan kontak + throttling 429, filter agenda,
-upload gambar, dsb.).
+38 pengujian API (daftar berita, draft, pencarian, pagination 6/halaman,
+daftar kategori, 401/403 kelola, login JWT, pesan kontak + throttling 429,
+filter agenda, upload gambar, dsb.).
 
 ## 3. Menjalankan dengan Docker (PostgreSQL 17)
 
@@ -96,6 +96,7 @@ Swagger menandai endpoint mana yang **publik** dan mana yang memerlukan
 | GET | `/api/layanan/{slug}/` | Detail layanan |
 | GET | `/api/berita/` | Daftar berita **published**, **6/halaman** |
 | GET | `/api/berita/{slug}/` | Detail berita (termasuk `content`) |
+| GET | `/api/kategori/` | Kategori pada berita terbit (untuk filter UI, tanpa paginasi) |
 | GET | `/api/agenda/` | Daftar agenda tayang |
 | POST | `/api/pesan/` | Kirim pesan kontak (throttled) |
 | GET | `/api/tautan/` | Daftar tautan aktif (list polos) |

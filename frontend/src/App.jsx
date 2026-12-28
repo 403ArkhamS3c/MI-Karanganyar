@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
+<<<<<<< HEAD
 import ProfilSectionPage from './pages/ProfilSectionPage';
 import {
   AgendaPage,
@@ -9,6 +10,13 @@ import {
   NewsDetailPage,
   NewsPage,
 } from './pages/PublicPages';
+=======
+import Profile from './pages/Profile';
+import Teachers from './pages/Teachers';
+import News from './pages/News';
+import NewsDetail from './pages/NewsDetail';
+import Contact from './pages/Contact';
+>>>>>>> c04187c (feat: sambungkan frontend ke backend & lengkapi panduan website)
 
 function ExternalAdminRedirect() {
   useEffect(() => {
@@ -30,6 +38,7 @@ export default function App() {
   const isHome = pathname === '/';
 
   return (
+<<<<<<< HEAD
     <div className="site-shell">
       <Navbar />
       <main className={`site-main ${isHome ? 'site-main--home' : ''}`}>
@@ -51,5 +60,23 @@ export default function App() {
         </div>
       </footer>
     </div>
+=======
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<MainLayout />}>
+          <Route index element={<Home />} />
+          <Route path="profil" element={<Profile />} />
+          <Route path="akademik" element={<PlaceholderPage title="Program Akademik" />} />
+          <Route path="guru" element={<Teachers />} />
+          <Route path="prestasi" element={<PlaceholderPage title="Prestasi Siswa" />} />
+          <Route path="berita" element={<News />} />
+          <Route path="berita/:slug" element={<NewsDetail />} />
+          <Route path="galeri" element={<PlaceholderPage title="Galeri Kegiatan" />} />
+          <Route path="kontak" element={<Contact />} />
+          <Route path="*" element={<PlaceholderPage title="Halaman Tidak Ditemukan" />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+>>>>>>> c04187c (feat: sambungkan frontend ke backend & lengkapi panduan website)
   );
 }

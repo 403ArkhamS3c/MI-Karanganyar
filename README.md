@@ -163,18 +163,99 @@ Alur kerja: `python3` + `requests` (pengambilan, paginasi) → `html2text` (konv
 
 ---
 
-## Backend (Django REST Framework)
+## Menjalankan Website
 
-Backend API untuk website MI Muhammadiyah Karanganyar ada di folder
-[`backend/`](backend/) — dokumentasi lengkap (kontrak endpoint untuk
-frontend, cara menjalankan, Docker, pengujian) ada di
+Website MI Karanganyar terdiri dari dua bagian yang saling terhubung:
+
+| Bagian | Teknologi | URL |
+|---|---|---|
+| Backend (API) | Django6 + Django REST Framework | <http://localhost:8000> |
+| Frontend (situs) | React19 + Vite8 | <http://localhost:5173> |
+
+Frontend menarik semua data (profil, berita, pengurus, agenda, layanan, tautan)
+dari API backend melalui variabel `VITE_API_BASE_URL`
+(default `http://localhost:8000/api`). Dokumentasi lengkap kontrak API ada di
 [`backend/README.md`](backend/README.md).
+
+### Prasyarat
+
+- **[uv](https://docs.astral.sh/uv/)** — manajer paket Python (backend)
+- **Node.js18+** & npm (frontend; diuji dengan Node22)
+
+### 1. Menjalankan backend
 
 ```bash
 cd backend
-cp .env.example .env
+cp .env.example .env          # sekali saja; sesuaikan CORS bila perlu
 uv sync
 uv run python manage.py migrate
-uv run python manage.py seed_data     # mengisi data dari folder data/
-uv run python manage.py runserver     # http://localhost:8000/api/docs/
+uv run python manage.py seed_data     # mengisi data dari folder data/ (idempoten)
+uv run python manage.py runserver     # → http://localhost:8000
 ```
+
+- Swagger UI (kontrak API): <http://localhost:8000/api/docs/>
+- Django Admin (kelola berita & pesan): <http://localhost:8000/admin/>
+  — user seed `admin` / `admin123`, **wajib diganti di produksi**
+- Cek kesehatan: <http://localhost:8000/health/>
+
+### 2. Menjalankan frontend
+
+```bash
+cd frontend
+npm install
+npm run dev                            # → http://localhost:5173
+```
+
+Konfigurasi lewat `frontend/.env` (salinan `frontend/.env.example`):
+
+```env
+VITE_API_BASE_URL=http://localhost:8000/api
+```
+
+> **Urutan penting:** jalankan **backend dulu**, baru frontend. Jika backend
+> belum jalan, halaman akan menampilkan pesan "Gagal memuat data".
+
+### 3. Panduan penggunaan website
+
+Buka <http://localhost:5173>. Rute yang tersedia:
+
+| Rute | Halaman | Fitur & sumber data |
+|---|---|---|
+| `/` | Beranda | Statistik madrasah,3 program unggulan,3 berita terbaru |
+| `/profil` | Profil Madrasah | Identitas, visi & misi (`/api/profil/`) |
+| `/guru` | Guru & Staf |14 pengurus struktural + filter kelompok (`/api/pengurus/`) |
+| `/berita` | Berita & Pengumuman | Arsip712 berita: pencarian, chip kategori, paginasi6/halaman |
+| `/berita/{slug}` | Detail Berita | Isi lengkap (Markdown), kategori, tautan sumber asli |
+| `/kontak` | Kontak & PPDB | Alamat/telepon/email, agenda, tautan terkait, formulir pesan |
+| `/akademik`, `/prestasi`, `/galeri` | Placeholder | Masih dalam pengembangan (belum ada endpoint datanya) |
+
+**Cara memakai fitur utama:**
+
+- **Mencari berita** — ketik kata kunci pada kolom pencarian di `/berita`
+  (mencari judul, ringkasan, **dan isi** berita), lalu tekan *Cari*.
+- **Filter kategori** — klik chip kategori (mis. `Prestasi`, `PPDB`, `Artikel`);
+  klik *Semua* untuk menghapus filter.
+- **Navigasi halaman** — gunakan tombol *← Sebelumnya / Berikutnya →* di bawah
+  daftar berita (tepat6 berita per halaman).
+- **Mengirim pesan** — isi formulir di `/kontak` (nama, email, subjek, pesan).
+  Pesan tersimpan di backend dan dibaca admin melalui Django Admin.
+  Pengiriman dibatasi **5 pesan/menit** per IP.
+
+###4. Verifikasi integrasi
+
+```bash
+# backend:38 test API
+cd backend && uv run python manage.py test tests
+
+# frontend: lint + build produksi
+cd frontend && npx eslint src/ && npm run build
+```
+
+### Troubleshooting
+
+| Gejala | Penyebab & solusi |
+|---|---|
+| Muncul "Gagal memuat data" | Backend belum jalan → jalankan `runserver` di port8000 |
+| Error CORS di console browser | Origin frontend belum diizinkan → tambahkan `http://localhost:5173` ke `CORS_ALLOWED_ORIGINS` di `backend/.env`, lalu restart backend |
+| Semua data kosong /404 | Belum ada data → `uv run python manage.py seed_data` |
+| Port8000/5173 sudah dipakai | Proses lama masih hidup → matikan lalu jalankan ulang |

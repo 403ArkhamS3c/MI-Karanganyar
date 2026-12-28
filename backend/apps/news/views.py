@@ -2,17 +2,34 @@
 
 from rest_framework import mixins, viewsets
 from rest_framework.filters import SearchFilter
+from rest_framework.generics import ListAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from apps.management.permissions import IsContentEditor
-from apps.news.models import News
+from apps.news.models import Category, News
 from apps.news.serializers import (
+    CategorySerializer,
     NewsDetailSerializer,
     NewsListSerializer,
     NewsManageSerializer,
 )
 from config.pagination import NewsPagination
+
+
+class CategoryListView(ListAPIView):
+    """
+    Daftar kategori yang dipakai berita terbit (tanpa paginasi).
+
+    Dipakai frontend untuk menampilkan pilihan filter ``?kategori=``
+    pada halaman daftar berita.
+    """
+
+    serializer_class = CategorySerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        return Category.objects.filter(news__status=News.Status.PUBLISHED).distinct()
 
 
 class NewsPublicViewSet(viewsets.ReadOnlyModelViewSet):

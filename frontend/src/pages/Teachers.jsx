@@ -1,20 +1,43 @@
-import { useState } from 'react';
-import { teachersData } from '../data/dummyData';
+import { useEffect, useMemo, useState } from 'react';
+import { getPengurus } from '../services/api';
+import { initials } from '../utils/format';
+
+const DEPARTMENTS = ['Semua', 'Kepala Madrasah', 'Wakil Kepala', 'Tata Usaha', 'Bendahara'];
+
+/** Kelompokkan posisi pengurus untuk filter departemen. */
+function getDepartment(position) {
+  if (position.startsWith('Wakil')) return 'Wakil Kepala';
+  if (position === 'Kepala Madrasah') return 'Kepala Madrasah';
+  if (position.includes('Tata Usaha')) return 'Tata Usaha';
+  return 'Bendahara';
+}
 
 export default function Teachers() {
   const [selectedDept, setSelectedDept] = useState('Semua');
+  const [teachers, setTeachers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-  const departments = [
-    'Semua',
-    'Pimpinan & Manajemen',
-    'Bidang Keagamaan',
-    'Guru Kelas & Mata Pelajaran',
-  ];
+  useEffect(() => {
+    let active = true;
+    getPengurus()
+      .then((data) => active && setTeachers(data))
+      .catch(() => active && setError('Gagal memuat data pengurus. Pastikan backend berjalan di http://localhost:8000.'))
+      .finally(() => active && setLoading(false));
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const withDept = useMemo(
+    () => teachers.map((t) => ({ ...t, department: getDepartment(t.position) })),
+    [teachers],
+  );
 
   const filteredTeachers =
     selectedDept === 'Semua'
-      ? teachersData
-      : teachersData.filter((teacher) => teacher.department === selectedDept);
+      ? withDept
+      : withDept.filter((teacher) => teacher.department === selectedDept);
 
   return (
     <div style={{ paddingBottom: '56px' }}>
@@ -49,10 +72,16 @@ export default function Teachers() {
         </div>
       </section>
 
+      {error && (
+        <div className="container" style={{ paddingTop: '24px' }}>
+          <p style={{ color: '#B3261E', fontWeight: 600 }}>{error}</p>
+        </div>
+      )}
+
       {/* Filter & Grid Guru */}
       <section className="container" style={{ paddingTop: '36px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '32px' }}>
-          {departments.map((dept) => {
+          {DEPARTMENTS.map((dept) => {
             const active = selectedDept === dept;
             return (
               <button
@@ -79,9 +108,9 @@ export default function Teachers() {
             gap: '24px',
           }}
         >
-          {filteredTeachers.map((teacher) => (
+          {(loading ? Array.from({ length: 6 }) : filteredTeachers).map((teacher, index) => (
             <div
-              key={teacher.id}
+              key={teacher?.id ?? index}
               style={{
                 backgroundColor: 'var(--color-white)',
                 border: '1px solid var(--color-sky-tint)',
@@ -90,11 +119,32 @@ export default function Teachers() {
                 boxShadow: 'var(--shadow-soft)',
               }}
             >
-              <img
-                src={teacher.photo}
-                alt={teacher.name}
-                style={{ width: '100%', height: '240px', objectFit: 'cover', display: 'block' }}
-              />
+              {loading ? (
+                <div style={{ width: '100%', height: '240px', backgroundColor: 'var(--color-sky-tint)' }} />
+              ) : teacher.photo ? (
+                <img
+                  src={teacher.photo}
+                  alt={teacher.name}
+                  style={{ width: '100%', height: '240px', objectFit: 'cover', display: 'block' }}
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  style={{
+                    width: '100%',
+                    height: '240px',
+                    background: 'linear-gradient(135deg, var(--color-sky-tint), var(--color-cream))',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '2.6rem',
+                    fontWeight: 800,
+                    color: 'var(--color-text-blue)',
+                  }}
+                >
+                  {initials(teacher.name)}
+                </div>
+              )}
               <div style={{ padding: '20px' }}>
                 <span
                   style={{
@@ -107,14 +157,29 @@ export default function Teachers() {
                     marginBottom: '8px',
                   }}
                 >
-                  {teacher.department}
+                  {loading ? 'Memuat…' : teacher.department}
                 </span>
-                <h3 style={{ fontSize: '1.08rem', marginBottom: '4px' }}>{teacher.name}</h3>
-                <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>{teacher.role}</p>
+                <h3 style={{ fontSize: '1.08rem', marginBottom: '4px' }}>
+                  {loading ? 'Memuat…' : teacher.name}
+                </h3>
+                <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
+                  {loading ? '' : teacher.position}
+                </p>
+                {!loading && teacher.period && (
+                  <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginTop: '4px' }}>
+                    Periode {teacher.period}
+                  </p>
+                )}
               </div>
             </div>
           ))}
         </div>
+
+        {!loading && !error && filteredTeachers.length === 0 && (
+          <p style={{ color: 'var(--color-text-muted)', textAlign: 'center', padding: '32px 0' }}>
+            Tidak ada pengurus pada kategori ini.
+          </p>
+        )}
       </section>
     </div>
   );
