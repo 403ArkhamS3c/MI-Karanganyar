@@ -2,32 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 <<<<<<< HEAD
 import {
-<<<<<<< HEAD
   fetchNewsList,
   fetchProfileOverview,
 } from '../services/api';
 import GallerySection from '../components/GallerySection';
-=======
-  ArrowRight,
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  MapPin,
-  Sparkles,
-  X,
-} from 'lucide-react';
-import Hero from '../components/Hero';
-import WhySection from '../components/WhySection';
-import NewsCard from '../components/NewsCard';
-import { Magnetic, Reveal } from '../components/Motion';
-import {
-  fetchAgendaList,
-  fetchNewsList,
-  fetchProfileOverview,
-} from '../services/api';
-import { truncate } from '../utils/format';
->>>>>>> 157941a (feat(frontend): redesign semua halaman dengan tema 'Madrasah in Motion')
 
+const HERO_IMAGE_URL = '/hero-sekolah.png';
 const PMBM_SLIDES = [
   {
     src: '/PMBM-1.jpeg',
@@ -119,7 +99,6 @@ function extractVisionMission(overview) {
   };
 }
 
-<<<<<<< HEAD
 async function fetchAgendaFallback() {
   const baseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
   const endpoint = baseUrl ? `${baseUrl}/api/agendas/` : '/api/agendas/';
@@ -130,16 +109,6 @@ async function fetchAgendaFallback() {
   const data = await res.json();
   if (Array.isArray(data)) return data;
   return data?.items || data?.results || [];
-=======
-function dateParts(iso) {
-  if (!iso) return { day: '—', month: '' };
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return { day: '—', month: '' };
-  return {
-    day: String(date.getDate()).padStart(2, '0'),
-    month: date.toLocaleDateString('id-ID', { month: 'short', year: 'numeric' }),
-  };
->>>>>>> 157941a (feat(frontend): redesign semua halaman dengan tema 'Madrasah in Motion')
 }
 
 export default function Home() {
@@ -247,7 +216,7 @@ export default function Home() {
   ];
 
   useEffect(() => {
-    if (!pmbmOpen) return undefined;
+    if (!pmbmOpen) return;
     function onKeyDown(e) {
       if (e.key === 'Escape') {
         setPmbmSlideIndex(null);
@@ -265,11 +234,8 @@ export default function Home() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [pmbmOpen, pmbmSlides.length]);
 
-  const profile = overview?.profile || null;
-
   return (
     <>
-<<<<<<< HEAD
       <section
         className="hero-banner"
         style={{
@@ -423,45 +389,81 @@ export default function Home() {
           </div>
         </div>
       </section>
-=======
-      <Hero profile={profile} onOpenPmbm={() => setPmbmSlideIndex(0)} />
->>>>>>> 157941a (feat(frontend): redesign semua halaman dengan tema 'Madrasah in Motion')
 
-      <WhySection embedUrl={embedUrl} />
+      <section className="home-section why-section">
+        <div className="container">
+          <h2 className="why-section__title">
+            Kenapa harus MI Muhammadiyah Karanganyar?
+          </h2>
 
-      {/* Visi & Misi */}
-      <section className="section vm" id="visi-misi">
-        <div className="vm__noise" aria-hidden="true" />
-        <div className="vm__orb" aria-hidden="true" />
-        <div className="container vm__inner">
-          <div className="vm__aside">
-            <Reveal className="eyebrow eyebrow--light" variant="fade">
-              <span className="eyebrow__line" aria-hidden="true" />
-              Arah &amp; Komitmen
-            </Reveal>
-            <Reveal as="h2" className="vm__title" delay={80}>
-              Visi &amp; <em>Misi</em>
-            </Reveal>
-            <Reveal as="p" className="vm__school" delay={140}>
-              MI Muhammadiyah Karanganyar
-            </Reveal>
-            <Reveal className="vm__quote-mark" delay={200} variant="fade" aria-hidden="true">
-              “
-            </Reveal>
+          <div className="why-section__grid">
+            <p className="why-section__copy">
+              Keberadaan MI Muhammadiyah Karanganyar sebagai salah satu amal usaha
+              Muhammadiyah di samping Amal Usaha-amal usaha yang lain. MI
+              Muhammadiyah Karanganyar bukanlah merupakan produk warisan yang
+              sudah matang dan tinggal menikmati, namun merupakan hasil perjuangan
+              yang gigih, dan hasil kerja yang dilakukan persyarikatan dengan
+              tenaga pendidiknya dilandasi dengan ikhlas, penuh dedikasi,
+              tanggung jawab dan selalu menjunjung tinggi cita-cita
+              persyarikatan.
+            </p>
+
+            <div className="why-section__right">
+              <span className="why-section__divider" aria-hidden="true" />
+              <p className="why-section__copy">
+                Saat ini kehadiran Madrasah Ibtidaiyah Muhammadiyah (MIM)
+                Karanganyar telah memberi citra positif terhadap perkembangan
+                pendidikan Islam di Kabupaten Karanganyar. Kendati tanpa tambahan
+                label Sekolah Unggulan atau sejenisnya, madrasah ini telah mampu
+                menampakkan citranya sebagai lembaga pendidikan Islam yang
+                mengutamakan kualitas.
+              </p>
+              <Link
+                to="/profil/selayang-pandang"
+                className="why-section__link"
+              >
+                Lebih lengkap tentang MIM Karanganyar
+              </Link>
+            </div>
           </div>
 
-          <div className="vm__panel">
-            <div className="vm__tabs" role="tablist" aria-label="Visi dan Misi Madrasah">
-              <span
-                className="vm__tab-indicator"
-                aria-hidden="true"
-                style={{ left: activeVmTab === 'visi' ? '5px' : '50%' }}
-              />
+          {embedUrl && (
+            <div className="why-section__video">
+              <div className="video-embed-frame">
+                <iframe
+                  src={embedUrl}
+                  title="Video Profil MI Muhammadiyah Karanganyar Tahun 2026"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          )}
+
+          <section className="vm-showcase">
+            <h2 className="vm-showcase__eyebrow">VISI &amp; MISI</h2>
+
+            <div className="vm-showcase__divider" aria-hidden="true">
+              <span className="vm-showcase__line" />
+              <span className="vm-showcase__dot" />
+              <span className="vm-showcase__dot" />
+              <span className="vm-showcase__dot" />
+            </div>
+
+            <p className="vm-showcase__school">MI Muhammadiyah Karanganyar</p>
+
+            <div
+              className="vm-showcase__tabs"
+              role="tablist"
+              aria-label="Visi dan Misi Madrasah"
+            >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeVmTab === 'visi'}
-                className={`vm__tab ${activeVmTab === 'visi' ? 'is-active' : ''}`}
+                className={`vm-showcase__tab ${activeVmTab === 'visi' ? 'is-active' : ''}`}
                 onClick={() => setActiveVmTab('visi')}
               >
                 VISI MADRASAH
@@ -470,277 +472,122 @@ export default function Home() {
                 type="button"
                 role="tab"
                 aria-selected={activeVmTab === 'misi'}
-                className={`vm__tab ${activeVmTab === 'misi' ? 'is-active' : ''}`}
+                className={`vm-showcase__tab ${activeVmTab === 'misi' ? 'is-active' : ''}`}
                 onClick={() => setActiveVmTab('misi')}
               >
                 MISI MADRASAH
               </button>
             </div>
 
-            <div className="vm__content" role="tabpanel" key={activeVmTab}>
+            <div className="vm-showcase__panel" role="tabpanel">
               {loading ? (
-                <p className="vm__empty">Memuat visi &amp; misi...</p>
+                <p className="vm-showcase__empty">Memuat visi &amp; misi...</p>
               ) : activeVmTab === 'visi' ? (
                 vision ? (
-                  <p className="vm__text">{vision}</p>
+                  <p className="vm-showcase__text">{vision}</p>
                 ) : (
-                  <p className="vm__empty">Visi belum diisi di panel admin.</p>
+                  <p className="vm-showcase__empty">
+                    Visi belum diisi di panel admin.
+                  </p>
                 )
               ) : missions.length > 0 ? (
-                <ol className="vm__list">
+                <ol className="vm-showcase__list">
                   {missions.map((item, idx) => (
-                    <li key={`${idx}-${item.slice(0, 16)}`}>
-                      <span className="vm__list-num">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span>{item}</span>
-                    </li>
+                    <li key={`${idx}-${item.slice(0, 16)}`}>{item}</li>
                   ))}
                 </ol>
               ) : (
-                <p className="vm__empty">Misi belum diisi di panel admin.</p>
+                <p className="vm-showcase__empty">
+                  Misi belum diisi di panel admin.
+                </p>
               )}
             </div>
-          </div>
+          </section>
         </div>
       </section>
 
-<<<<<<< HEAD
       <GallerySection
         overview={overview}
         onOpenPmbm={() => setPmbmSlideIndex(0)}
       />
 
       <section className="home-section">
-=======
-      {/* Layanan & Program */}
-      <section className="section programs">
->>>>>>> 157941a (feat(frontend): redesign semua halaman dengan tema 'Madrasah in Motion')
         <div className="container">
-          <div className="section-head">
-            <div>
-              <Reveal className="eyebrow" variant="fade">
-                <span className="eyebrow__line" aria-hidden="true" />
-                Layanan &amp; Program
-              </Reveal>
-              <Reveal as="h2" className="section-title" delay={60}>
-                Ruang tumbuh yang <em>beragam.</em>
-              </Reveal>
-            </div>
-            <Reveal delay={120} variant="fade">
-              <Link to="/profil/layanan-program" className="text-link">
-                Lihat semua
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </Reveal>
+          <div className="home-section__header">
+            <h2>Layanan &amp; Program</h2>
+            <Link to="/profil/layanan-program">Lihat semua →</Link>
           </div>
-
           {loading ? (
-            <div className="program-list">
-              {[0, 1, 2].map((item) => (
-                <div key={item} className="program-row program-row--skeleton">
-                  <span className="skeleton skeleton--num" />
-                  <div className="program-row__body">
-                    <span className="skeleton skeleton--title" />
-                    <span className="skeleton skeleton--line" />
-                  </div>
-                </div>
-              ))}
-            </div>
+            <p>Memuat layanan &amp; program...</p>
           ) : programs.length === 0 ? (
-            <div className="empty-state">
+            <div className="home-card">
               Belum ada layanan/program yang ditampilkan di panel admin.
             </div>
           ) : (
-            <div className="program-list">
-              {programs.slice(0, 4).map((item, idx) => (
-                <Reveal
-                  as="article"
-                  key={item.id || item.slug || idx}
-                  className="program-row"
-                  delay={idx * 70}
-                >
-                  <span className="program-row__num">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div className="program-row__body">
-                    <h3>{item.title || item.name}</h3>
-                    <p>{truncate(item.description || item.summary || '', 190)}</p>
-                  </div>
-                  <Link
-                    to="/profil/layanan-program"
-                    className="program-row__arrow"
-                    aria-label={`Lihat program ${item.title || item.name}`}
-                  >
-                    <ArrowUpRight size={22} aria-hidden="true" />
-                  </Link>
-                </Reveal>
+            <div className="home-grid">
+              {programs.slice(0, 3).map((item, idx) => (
+                <article key={item.id || item.slug || idx} className="home-card">
+                  <h3 style={{ marginTop: 0 }}>{item.title || item.name}</h3>
+                  <p style={{ marginBottom: 0 }}>
+                    {item.description || item.summary || ''}
+                  </p>
+                </article>
               ))}
             </div>
           )}
         </div>
       </section>
 
-      {/* Berita Terbaru */}
-      <section className="section news-home">
+      <section className="home-section">
         <div className="container">
-          <div className="section-head">
-            <div>
-              <Reveal className="eyebrow" variant="fade">
-                <span className="eyebrow__line" aria-hidden="true" />
-                Kabar Madrasah
-              </Reveal>
-              <Reveal as="h2" className="section-title" delay={60}>
-                Berita <em>terbaru.</em>
-              </Reveal>
-            </div>
-            <Reveal delay={120} variant="fade">
-              <Link to="/berita" className="text-link">
-                Semua berita
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </Reveal>
+          <div className="home-section__header">
+            <h2>Berita Terbaru</h2>
+            <Link to="/berita">Semua berita →</Link>
           </div>
-
           {loading ? (
-            <div className="news-skeleton">
-              <div className="skeleton skeleton--block" />
-              <div className="news-skeleton__side">
-                <div className="skeleton skeleton--block" />
-                <div className="skeleton skeleton--block" />
-              </div>
-            </div>
+            <p>Memuat berita...</p>
           ) : news.length === 0 ? (
-            <div className="empty-state">Belum ada berita terbaru.</div>
+            <div className="home-card">Belum ada berita terbaru.</div>
           ) : (
-            <div className="news-feature">
-              <Reveal className="news-feature__main">
-                <NewsCard item={news[0]} variant="featured" />
-              </Reveal>
-              <div className="news-feature__side">
-                {news.slice(1, 3).map((item, idx) => (
-                  <Reveal key={item.slug || item.id} delay={100 + idx * 90}>
-                    <NewsCard item={item} variant="compact" />
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Agenda Mendatang */}
-      <section className="section agenda-home">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <Reveal className="eyebrow" variant="fade">
-                <span className="eyebrow__line" aria-hidden="true" />
-                Jadwal Kegiatan
-              </Reveal>
-              <Reveal as="h2" className="section-title" delay={60}>
-                Agenda <em>mendatang.</em>
-              </Reveal>
-            </div>
-            <Reveal delay={120} variant="fade">
-              <Link to="/agenda" className="text-link text-link--dark">
-                Semua agenda
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </Reveal>
-          </div>
-
-          {loading ? (
-            <div className="agenda-strip">
-              {[0, 1].map((item) => (
-                <div key={item} className="agenda-card agenda-card--skeleton">
-                  <span className="skeleton skeleton--date" />
-                  <div className="agenda-card__body">
-                    <span className="skeleton skeleton--title" />
-                    <span className="skeleton skeleton--line" />
-                  </div>
-                </div>
+            <div className="home-grid">
+              {news.slice(0, 3).map((item) => (
+                <article key={item.slug || item.id} className="home-card">
+                  <h3 style={{ marginTop: 0 }}>{item.title}</h3>
+                  <p>{item.summary || item.excerpt || ''}</p>
+                  {item.slug && <Link to={`/berita/${item.slug}`}>Baca →</Link>}
+                </article>
               ))}
             </div>
+          )}
+        </div>
+      </section>
+
+      <section className="home-section">
+        <div className="container">
+          <div className="home-section__header">
+            <h2>Agenda Mendatang</h2>
+            <Link to="/agenda">Semua agenda →</Link>
+          </div>
+          {loading ? (
+            <p>Memuat agenda...</p>
           ) : agendas.length === 0 ? (
-            <div className="empty-state empty-state--light">
-              Belum ada agenda mendatang.
-            </div>
+            <div className="home-card">Belum ada agenda mendatang.</div>
           ) : (
-            <div className="agenda-strip">
-              {agendas.slice(0, 3).map((item, idx) => {
-                const parts = dateParts(item.start_time);
-                return (
-                  <Reveal
-                    as="article"
-                    key={item.id || idx}
-                    className="agenda-card"
-                    delay={idx * 80}
-                  >
-                    <div className="agenda-card__date">
-                      <span className="agenda-card__day">{parts.day}</span>
-                      <span className="agenda-card__month">{parts.month}</span>
-                    </div>
-                    <div className="agenda-card__body">
-                      <h3>{item.title || item.name}</h3>
-                      {item.location && (
-                        <p className="agenda-card__loc">
-                          <MapPin size={14} aria-hidden="true" />
-                          {item.location}
-                        </p>
-                      )}
-                      {item.description && (
-                        <p className="agenda-card__desc">
-                          {truncate(item.description, 120)}
-                        </p>
-                      )}
-                    </div>
-                    <span className="agenda-card__index">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                  </Reveal>
-                );
-              })}
+            <div className="home-grid">
+              {agendas.slice(0, 3).map((item, idx) => (
+                <article key={item.id || idx} className="home-card">
+                  <h3 style={{ marginTop: 0 }}>{item.title || item.name}</h3>
+                  <p style={{ marginBottom: 0 }}>
+                    {item.date || item.start_date || ''}{' '}
+                    {item.location ? `— ${item.location}` : ''}
+                  </p>
+                </article>
+              ))}
             </div>
           )}
         </div>
       </section>
 
-      {/* CTA PMBM */}
-      <section className="cta-band">
-        <div className="cta-band__glow" aria-hidden="true" />
-        <div className="container cta-band__inner">
-          <Reveal className="cta-band__copy">
-            <p className="eyebrow eyebrow--light">
-              <span className="eyebrow__line" aria-hidden="true" />
-              Penerimaan Murid Baru
-            </p>
-            <h2>
-              Siap menjadi bagian dari <em>keluarga besar</em> kami?
-            </h2>
-          </Reveal>
-          <Reveal className="cta-band__actions" delay={120}>
-            <Magnetic>
-              <button
-                type="button"
-                className="btn btn--cream"
-                onClick={() => setPmbmSlideIndex(0)}
-              >
-                Lihat Info PMBM
-                <Sparkles size={17} aria-hidden="true" />
-              </button>
-            </Magnetic>
-            <Magnetic strength={8}>
-              <Link to="/kontak" className="btn btn--ghost">
-                Hubungi Kami
-                <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
-            </Magnetic>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Modal Poster PMBM */}
       {pmbmOpen && (
         <div
           className="pmbm-modal"
@@ -750,21 +597,13 @@ export default function Home() {
           onClick={() => setPmbmSlideIndex(null)}
         >
           <div className="pmbm-modal__box" onClick={(e) => e.stopPropagation()}>
-            <div className="pmbm-modal__bar">
-              <span className="pmbm-modal__label">Informasi PMBM</span>
-              <span className="pmbm-modal__counter">
-                {String(pmbmSlideIndex + 1).padStart(2, '0')} /{' '}
-                {String(pmbmSlides.length).padStart(2, '0')}
-              </span>
-            </div>
-
             <button
               type="button"
               className="pmbm-modal__close"
               aria-label="Tutup poster PMBM"
               onClick={() => setPmbmSlideIndex(null)}
             >
-              <X size={20} aria-hidden="true" />
+              ×
             </button>
 
             <button
@@ -777,11 +616,10 @@ export default function Home() {
                 )
               }
             >
-              <ChevronLeft size={24} aria-hidden="true" />
+              ‹
             </button>
 
             <img
-              key={pmbmSlides[pmbmSlideIndex].src}
               src={pmbmSlides[pmbmSlideIndex].src}
               alt={pmbmSlides[pmbmSlideIndex].alt}
               className="pmbm-modal__img"
@@ -795,7 +633,7 @@ export default function Home() {
                 setPmbmSlideIndex((prev) => (prev + 1) % pmbmSlides.length)
               }
             >
-              <ChevronRight size={24} aria-hidden="true" />
+              ›
             </button>
 
             <div className="pmbm-modal__dots" role="tablist" aria-label="Pilih slide PMBM">
