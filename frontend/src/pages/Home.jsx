@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   MapPin,
@@ -12,7 +13,6 @@ import Hero from '../components/Hero';
 import WhySection from '../components/WhySection';
 import NewsCard from '../components/NewsCard';
 import {
-  EKSTRAKURIKULER,
   EKTRA_GALLERY,
   PRESTASI_HIGHLIGHTS,
 } from '../data/siteData';
@@ -127,16 +127,9 @@ export default function Home() {
   const [agendas, setAgendas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pmbmSlideIndex, setPmbmSlideIndex] = useState(null);
-  const [ekstraFilter, setEkstraFilter] = useState('Semua');
-
-  const EKTRA_BIDANG = [
-    'Semua',
-    ...new Set(EKTRA_GALLERY.map((item) => item.bidang)),
-  ];
-  const ekstraGalleryItems =
-    ekstraFilter === 'Semua'
-      ? EKTRA_GALLERY
-      : EKTRA_GALLERY.filter((item) => item.bidang === ekstraFilter);
+  const [openEkstra, setOpenEkstra] = useState(
+    EKTRA_GALLERY[0]?.slug ?? null
+  );
 
   const pmbmOpen = pmbmSlideIndex !== null;
 
@@ -385,62 +378,69 @@ export default function Home() {
             </p>
           </div>
 
-          <div
-            className="ekstra-filter"
-            role="tablist"
-            aria-label="Filter ekstrakurikuler berdasarkan bidang"
-          >
-            {EKTRA_BIDANG.map((bidang) => (
-              <button
-                key={bidang}
-                type="button"
-                role="tab"
-                aria-selected={ekstraFilter === bidang}
-                className={`ekstra-filter__pill ${
-                  ekstraFilter === bidang ? 'is-active' : ''
-                }`}
-                onClick={() => setEkstraFilter(bidang)}
-              >
-                {bidang}
-              </button>
-            ))}
-          </div>
-
-          <div className="ekstra-gallery">
-            {ekstraGalleryItems.map((item) => (
-              <article
-                className="ekstra-gallery__card"
-                key={item.slug}
-              >
-                <div className="ekstra-gallery__media">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading="lazy"
-                    width="1024"
-                    height="768"
-                  />
-                  <span className="ekstra-gallery__badge">{item.bidang}</span>
-                </div>
-                <div className="ekstra-gallery__body">
-                  <h3>{item.nama}</h3>
-                  <p>{item.deskripsi}</p>
-                  <span className="ekstra-gallery__kelas">
-                    Kelas {item.kelas}
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="ekstra-grid">
-            {EKSTRAKURIKULER.map((item) => (
-              <article className="ekstra-chip" key={item.nama}>
-                <span className="ekstra-chip__bidang">{item.bidang}</span>
-                <h3>{item.nama}</h3>
-                <span className="ekstra-chip__kelas">Kelas {item.kelas}</span>
-              </article>
-            ))}
+          <div className="ekstra-accordion">
+            {EKTRA_GALLERY.map((item, index) => {
+              const isOpen = openEkstra === item.slug;
+              return (
+                <article
+                  className={`ekstra-accordion__item ${
+                    isOpen ? 'is-open' : ''
+                  }`}
+                  key={item.slug}
+                >
+                  <h3>
+                    <button
+                      type="button"
+                      className="ekstra-accordion__head"
+                      aria-expanded={isOpen}
+                      aria-controls={`ekstra-panel-${item.slug}`}
+                      id={`ekstra-head-${item.slug}`}
+                      onClick={() =>
+                        setOpenEkstra(isOpen ? null : item.slug)
+                      }
+                    >
+                      <span className="ekstra-accordion__num">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="ekstra-accordion__name">
+                        {item.nama}
+                      </span>
+                      <span className="ekstra-accordion__bidang">
+                        {item.bidang}
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        aria-hidden="true"
+                        className="ekstra-accordion__chevron"
+                      />
+                    </button>
+                  </h3>
+                  <div
+                    className="ekstra-accordion__panel"
+                    id={`ekstra-panel-${item.slug}`}
+                    role="region"
+                    aria-labelledby={`ekstra-head-${item.slug}`}
+                    hidden={!isOpen}
+                  >
+                    <div className="ekstra-accordion__panel-inner">
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        loading="lazy"
+                        width="1024"
+                        height="768"
+                      />
+                      <div className="ekstra-accordion__info">
+                        <p>{item.deskripsi}</p>
+                        <span className="ekstra-accordion__kelas">
+                          Kelas {item.kelas}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
