@@ -9,8 +9,10 @@ import {
   Clock,
   ExternalLink,
   MapPin,
+  Play,
   Search,
   Send,
+  X,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import NewsCard from '../components/NewsCard';
@@ -24,7 +26,7 @@ import {
   submitContactMessage,
 } from '../services/api';
 import { formatDate } from '../utils/format';
-import { newsFallbackImage } from '../data/siteData';
+import { newsFallbackImage, VIDEO_GALLERY } from '../data/siteData';
 
 /* -------------------------------------------------------------------------- */
 /*                                  BERITA                                    */
@@ -702,6 +704,96 @@ export function ContactPage() {
           </div>
         </div>
       </section>
+    </>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                   VIDEO                                    */
+/* -------------------------------------------------------------------------- */
+
+export function VideoPage() {
+  const [activeVideo, setActiveVideo] = useState(null);
+
+  useEffect(() => {
+    if (!activeVideo) return undefined;
+    function onKey(event) {
+      if (event.key === 'Escape') setActiveVideo(null);
+    }
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [activeVideo]);
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Media"
+        title="Arsip"
+        accent="Video"
+        description="Kumpulan video kegiatan dan profil MI Muhammadiyah Karanganyar."
+      />
+
+      <section className="section video-page">
+        <div className="container">
+          <div className="video-grid">
+            {VIDEO_GALLERY.map((video) => (
+              <article className="video-card" key={video.id}>
+                <button
+                  type="button"
+                  className="video-card__trigger"
+                  onClick={() => setActiveVideo(video)}
+                  aria-label={`Putar video: ${video.judul}`}
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                    alt=""
+                    loading="lazy"
+                    width="480"
+                    height="360"
+                  />
+                  <span className="video-card__play" aria-hidden="true">
+                    <Play size={22} fill="currentColor" />
+                  </span>
+                </button>
+                <div className="video-card__body">
+                  <h2>{video.judul}</h2>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {activeVideo && (
+        <div
+          className="video-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Video: ${activeVideo.judul}`}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setActiveVideo(null);
+          }}
+        >
+          <div className="video-modal__inner">
+            <button
+              type="button"
+              className="video-modal__close"
+              onClick={() => setActiveVideo(null)}
+              aria-label="Tutup video"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+            <div className="video-modal__frame">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?autoplay=1`}
+                title={activeVideo.judul}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

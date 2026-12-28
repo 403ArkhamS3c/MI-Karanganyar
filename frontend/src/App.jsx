@@ -9,6 +9,7 @@ import {
   ContactPage,
   NewsDetailPage,
   NewsPage,
+  VideoPage,
 } from './pages/PublicPages';
 
 function ExternalAdminRedirect() {
@@ -61,6 +62,7 @@ export default function App() {
           <Route path="/berita" element={<NewsPage />} />
           <Route path="/berita/:slug" element={<NewsDetailPage />} />
           <Route path="/agenda" element={<AgendaPage />} />
+          <Route path="/video" element={<VideoPage />} />
           <Route path="/kontak" element={<ContactPage />} />
           <Route path="/admin" element={<ExternalAdminRedirect />} />
           <Route path="*" element={<Navigate to="/" replace />} />

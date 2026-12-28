@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import PageHero from '../components/PageHero';
-import { FASILITAS_TAMBAHAN } from '../data/siteData';
+import { FASILITAS_TAMBAHAN, GURU_STAFF } from '../data/siteData';
 import { fetchProfileOverview } from '../services/api';
 import { initials } from '../utils/format';
 
@@ -343,31 +343,80 @@ export default function ProfilSectionPage() {
       );
     }
 
+    // Gabungkan pengurus struktural (API) + guru & staf (data statis),
+    // tanpa duplikat berdasarkan nama.
+    const apiNames = new Set(
+      civitas.map((item) =>
+        (item.name || item.title || '').toLowerCase().replace(/\s+/g, ' ').trim()
+      )
+    );
+    const extraPeople = GURU_STAFF.filter(
+      (person) => !apiNames.has(person.name.toLowerCase().replace(/\s+/g, ' ').trim())
+    );
+    const allPeople = [
+      ...civitas.map((item) => ({
+        name: item.name || item.title,
+        role: item.role || item.position,
+        photo: item.photo,
+        period: item.period,
+      })),
+      ...extraPeople,
+    ];
+
+    const groups = [
+      {
+        label: 'Pimpinan & Tata Usaha',
+        items: allPeople.filter(
+          (p) =>
+            !(p.role || '').startsWith('Guru') &&
+            !/Petugas|Penjaga/.test(p.role || '')
+        ),
+      },
+      {
+        label: 'Guru',
+        items: allPeople.filter((p) => (p.role || '').startsWith('Guru')),
+      },
+      {
+        label: 'Staf & Petugas',
+        items: allPeople.filter((p) => /Petugas|Penjaga/.test(p.role || '')),
+      },
+    ];
     return (
-      <div className="people-grid">
-        {civitas.map((item, index) => (
-          <article className="person-card" key={item.id || index}>
-            <div className="person-card__avatar">
-              {item.photo ? (
-                <img
-                  src={item.photo}
-                  alt={item.name || item.title || 'Pengurus'}
-                  loading="lazy"
-                />
-              ) : (
-                <span>{initials(item.name || item.title)}</span>
-              )}
-            </div>
-            <div className="person-card__body">
-              <h3>{item.name || item.title}</h3>
-              {(item.role || item.position) && (
-                <p>{item.role || item.position}</p>
-              )}
-              {item.period && <small>{item.period}</small>}
-            </div>
-          </article>
-        ))}
-      </div>
+      <>
+        {groups.map(
+          (group) =>
+            group.items.length > 0 && (
+              <section key={group.label} className="civitas-group">
+                <h2 className="civitas-group__title">{group.label}</h2>
+                <div className="people-grid">
+                  {group.items.map((person, index) => (
+                    <article
+                      className="person-card"
+                      key={`${person.name}-${index}`}
+                    >
+                      <div className="person-card__avatar">
+                        {person.photo ? (
+                          <img
+                            src={person.photo}
+                            alt={person.name}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span>{initials(person.name)}</span>
+                        )}
+                      </div>
+                      <div className="person-card__body">
+                        <h3>{person.name}</h3>
+                        <p>{person.role}</p>
+                        {person.period && <small>{person.period}</small>}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )
+        )}
+      </>
     );
   }
 
