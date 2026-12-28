@@ -13,6 +13,7 @@ import WhySection from '../components/WhySection';
 import NewsCard from '../components/NewsCard';
 import {
   EKSTRAKURIKULER,
+  EKTRA_GALLERY,
   PRESTASI_HIGHLIGHTS,
 } from '../data/siteData';
 import {
@@ -126,6 +127,16 @@ export default function Home() {
   const [agendas, setAgendas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pmbmSlideIndex, setPmbmSlideIndex] = useState(null);
+  const [ekstraFilter, setEkstraFilter] = useState('Semua');
+
+  const EKTRA_BIDANG = [
+    'Semua',
+    ...new Set(EKTRA_GALLERY.map((item) => item.bidang)),
+  ];
+  const ekstraGalleryItems =
+    ekstraFilter === 'Semua'
+      ? EKTRA_GALLERY
+      : EKTRA_GALLERY.filter((item) => item.bidang === ekstraFilter);
 
   const pmbmOpen = pmbmSlideIndex !== null;
 
@@ -372,6 +383,54 @@ export default function Home() {
               Dari seni, agama, olahraga, akademis, hingga kepemimpinan — siswa
               bebas memilih sesuai minat dan bakatnya.
             </p>
+          </div>
+
+          <div
+            className="ekstra-filter"
+            role="tablist"
+            aria-label="Filter ekstrakurikuler berdasarkan bidang"
+          >
+            {EKTRA_BIDANG.map((bidang) => (
+              <button
+                key={bidang}
+                type="button"
+                role="tab"
+                aria-selected={ekstraFilter === bidang}
+                className={`ekstra-filter__pill ${
+                  ekstraFilter === bidang ? 'is-active' : ''
+                }`}
+                onClick={() => setEkstraFilter(bidang)}
+              >
+                {bidang}
+              </button>
+            ))}
+          </div>
+
+          <div className="ekstra-gallery">
+            {ekstraGalleryItems.map((item) => (
+              <article
+                className="ekstra-gallery__card"
+                key={item.slug}
+              >
+                <div className="ekstra-gallery__media">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    width="1024"
+                    height="768"
+                  />
+                  <span className="ekstra-gallery__badge">{item.bidang}</span>
+                </div>
+                <div className="ekstra-gallery__body">
+                  <h3>{item.nama}</h3>
+                  <p>{item.deskripsi}</p>
+                  <span className="ekstra-gallery__kelas">
+                    Kelas {item.kelas}
+                  </span>
+                </div>
+              </article>
+            ))}
           </div>
 
           <div className="ekstra-grid">

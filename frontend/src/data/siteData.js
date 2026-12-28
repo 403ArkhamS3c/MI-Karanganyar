@@ -480,6 +480,93 @@ export const EKSTRAKURIKULER = [
 ];
 
 /**
+ * Galeri unggulan ekstrakurikuler untuk landing page (8 kategori foto).
+ * Foto dari dokumentasi kegiatan 2025-2026 (mimkra.sch.id, dikompres WebP).
+ */
+export const EKTRA_GALLERY = [
+  {
+    slug: "tapak-suci",
+    nama: "Tapak Suci",
+    bidang: "Bela Diri",
+    kelas: "3-5",
+    image: "/ekstra/tapak-suci.webp",
+    alt: "Latihan Tapak Suci Putra Muhammadiyah",
+    deskripsi:
+      "Seni bela diri khas Muhammadiyah untuk membentuk fisik kuat, disiplin, dan sportivitas.",
+  },
+  {
+    slug: "memanah",
+    nama: "Memanah",
+    bidang: "Olahraga",
+    kelas: "4-5",
+    image: "/ekstra/memanah.webp",
+    alt: "Ekstrakurikuler panahan",
+    deskripsi:
+      "Melatih fokus, ketenangan, dan ketelitian melalui olahraga memanah.",
+  },
+  {
+    slug: "futsal",
+    nama: "Futsal / MIFC",
+    bidang: "Olahraga",
+    kelas: "4-5",
+    image: "/ekstra/futsal.webp",
+    alt: "Tim futsal MIFC",
+    deskripsi:
+      "Membangun kerja sama tim, strategi, dan kebugaran lewat futsal.",
+  },
+  {
+    slug: "robotik",
+    nama: "Robotik",
+    bidang: "Teknologi",
+    kelas: "3-5",
+    image: "/ekstra/robotik.webp",
+    alt: "Ekstrakurikuler robotik",
+    deskripsi:
+      "Belajar pemrograman dan logika sains dengan merakit serta memprogram robot.",
+  },
+  {
+    slug: "hizbul-wathan",
+    nama: "Hizbul Wathan",
+    bidang: "Kepanduan",
+    kelas: "3-5",
+    image: "/ekstra/hizbul-wathan.webp",
+    alt: "Kegiatan Hizbul Wathan",
+    deskripsi:
+      "Kepanduan khas Muhammadiyah untuk menumbuhkan kemandirian dan jiwa kepemimpinan.",
+  },
+  {
+    slug: "seni-lukis",
+    nama: "Seni Lukis",
+    bidang: "Seni",
+    kelas: "2-4",
+    image: "/ekstra/seni-lukis.webp",
+    alt: "Kegiatan seni lukis",
+    deskripsi:
+      "Menyalurkan kreativitas dan imajinasi siswa melalui karya seni rupa.",
+  },
+  {
+    slug: "drumband",
+    nama: "Drumb Band SCK",
+    bidang: "Seni",
+    kelas: "2-5",
+    image: "/ekstra/drumband.webp",
+    alt: "Drumb Band Surya Candra Kirana",
+    deskripsi:
+      "Marching band Surya Candra Kirana untuk melatih kekompakan dan kepercayaan diri tampil.",
+  },
+  {
+    slug: "karawitan",
+    nama: "Karawitan",
+    bidang: "Seni",
+    kelas: "3-5",
+    image: "/ekstra/karawitan.webp",
+    alt: "Seni karawitan",
+    deskripsi:
+      "Mengenal dan melestarikan musik tradisional Jawa gamelan sejak dini.",
+  },
+];
+
+/**
  * Fasilitas madrasah dari data/pages/activities.md.
  */
 export const FASILITAS_TAMBAHAN = [
