@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ChevronDown, Menu, X } from 'lucide-react';
 
 const LOGO_URL = '/logo-mi.png';
 
 const PROFILE_ITEMS = [
-  { label: 'Selayang Pandang', to: '/profil#selayang-pandang' },
-  { label: 'Visi dan Misi', to: '/profil#visi-misi' },
-  { label: 'Fasilitas Madrasah', to: '/profil#fasilitas' },
-  { label: 'Layanan/Program Madrasah', to: '/profil#layanan-program' },
-  { label: 'Civitas Akademika', to: '/profil#civitas-akademika' },
+  { label: 'Selayang Pandang', to: '/profil/selayang-pandang' },
+  { label: 'Visi dan Misi', to: '/profil/visi-misi' },
+  { label: 'Fasilitas Madrasah', to: '/profil/fasilitas' },
+  { label: 'Layanan/Program Madrasah', to: '/profil/layanan-program' },
+  { label: 'Civitas Akademika', to: '/profil/civitas-akademika' },
 ];
 
 const PROFILE_MENU = [
@@ -35,7 +36,7 @@ export default function Navbar() {
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 36);
     }
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -49,46 +50,54 @@ export default function Navbar() {
       }
     }
     function handleEscape(event) {
-      if (event.key === 'Escape') {
-        setProfileOpen(false);
-        setMobileOpen(false);
-      }
+      if (event.key === 'Escape') closeMenus();
     }
-    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('click', handleOutsideClick);
     document.addEventListener('keydown', handleEscape);
     return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('click', handleOutsideClick);
       document.removeEventListener('keydown', handleEscape);
     };
   }, []);
 
   const isProfilActive = pathname.startsWith('/profil');
-  const headerClass =
-    !isHome || scrolled ? 'site-header site-header--solid' : 'site-header';
+  const headerClass = [
+    'site-header',
+    !isHome || scrolled ? 'site-header--solid' : 'site-header--transparent',
+    scrolled ? 'is-scrolled' : '',
+    mobileOpen ? 'is-menu-open' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <header className={headerClass}>
       <div className="container site-header__inner">
-        <Link to="/" className="brand-link">
-          <img
-            src={LOGO_URL}
-            alt="Logo MI Muhammadiyah Karanganyar"
-            className="brand-logo"
-          />
-          <span>MI Muhammadiyah Karanganyar</span>
+        <Link to="/" className="brand-link" onClick={closeMenus}>
+          <span className="brand-logo-wrap">
+            <img
+              src={LOGO_URL}
+              alt="Logo MI Muhammadiyah Karanganyar"
+              className="brand-logo"
+            />
+          </span>
+          <span className="brand-text">
+            <span className="brand-text__top">MI Muhammadiyah</span>
+            <span className="brand-text__bottom">Karanganyar</span>
+          </span>
         </Link>
 
         <button
           type="button"
           className="mobile-toggle"
           aria-expanded={mobileOpen}
-          aria-label="Buka navigasi"
+          aria-label={mobileOpen ? 'Tutup navigasi' : 'Buka navigasi'}
           onClick={() => setMobileOpen((prev) => !prev)}
         >
-          Menu
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
-        <nav aria-label="Navigasi utama">
+        <nav aria-label="Navigasi utama" className="site-nav">
           <ul className={`nav-list ${mobileOpen ? 'open' : ''}`}>
             <li>
               <NavLink
@@ -104,10 +113,10 @@ export default function Navbar() {
               ref={dropdownRef}
               className="nav-dropdown"
               onMouseEnter={() => {
-                if (window.innerWidth > 820) setProfileOpen(true);
+                if (window.innerWidth > 900) setProfileOpen(true);
               }}
               onMouseLeave={() => {
-                if (window.innerWidth > 820) setProfileOpen(false);
+                if (window.innerWidth > 900) setProfileOpen(false);
               }}
             >
               <button
@@ -115,11 +124,22 @@ export default function Navbar() {
                 className={`nav-dropdown-btn ${isProfilActive ? 'active' : ''}`}
                 aria-expanded={profileOpen}
                 aria-haspopup="menu"
-                onClick={() => setProfileOpen((prev) => !prev)}
+                onClick={() => {
+                  if (window.innerWidth > 900) {
+                    setProfileOpen(true);
+                  } else {
+                    setProfileOpen((prev) => !prev);
+                  }
+                }}
               >
-                Profil <span aria-hidden="true">v</span>
+                Profil
+                <ChevronDown
+                  size={15}
+                  className={profileOpen ? 'chevron is-open' : 'chevron'}
+                />
               </button>
 
+<<<<<<< HEAD
               {profileOpen && (
                 <div className="nav-dropdown-menu" role="menu">
                   {PROFILE_ITEMS.map((item) => (
@@ -138,6 +158,25 @@ export default function Navbar() {
                   ))}
                 </div>
               )}
+=======
+              <div className={`nav-dropdown-menu ${profileOpen ? 'is-open' : ''}`}>
+                <div className="nav-dropdown-menu__label">Tentang Madrasah</div>
+                {PROFILE_ITEMS.map((item, index) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    role="menuitem"
+                    className="nav-dropdown-item"
+                    onClick={closeMenus}
+                  >
+                    <span className="nav-dropdown-item__num">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+>>>>>>> 157941a (feat(frontend): redesign semua halaman dengan tema 'Madrasah in Motion')
             </li>
 
             <li>
