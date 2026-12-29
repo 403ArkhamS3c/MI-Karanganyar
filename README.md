@@ -2,7 +2,7 @@
 
 Website resmi **Madrasah Ibtidaiyah (MI) Muhammadiyah Karanganyar** (MIM Karanganyar), sebuah **Amal Usaha Muhammadiyah (AUM)** bidang pendidikan di Kabupaten Karanganyar, Jawa Tengah. Website ini dibangun dengan arsitektur terpisah: **backend Django + Django REST Framework** (REST API + panel admin) dan **frontend Vite + React** yang mengambil data dari API dan dipasang di domain sendiri.
 
-- **Tugas 2 — Pemrograman Web berbasis Framework (TIF1336)**
+- **Tugas 2 Pemrograman Web berbasis Framework (TIF1336)**
 - **Anggota kelompok:**
 
 | Nama | NIM |
