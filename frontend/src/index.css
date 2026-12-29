@@ -1443,6 +1443,31 @@ a {
   text-decoration: underline;
 }
 
+.site-footer__col p a {
+  color: #e2e9f2;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-footer__col p a:hover {
+  color: var(--white);
+}
+
+.site-footer__disclaimer {
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  border-left: 4px solid var(--gold);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e9f2;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-footer__disclaimer strong {
+  color: var(--white);
+}
+
 .site-footer__bottom {
   display: flex;
   flex-wrap: wrap;

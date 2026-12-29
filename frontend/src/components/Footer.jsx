@@ -50,17 +50,34 @@ export default function Footer() {
         </div>
 
         <div className="site-footer__col">
-          <h3>Penerimaan Murid Baru</h3>
+          <h3>Tentang Website</h3>
           <p>
-            Website ini dibuat untuk memenuhi Tugas 2 Mata Kuliah
-            Pemrograman Website Berbasis Framework. Bukan Website Resmi 
-            dari Madrasah Ibtidaiyah Muhammadiyah Karanganyar.
+            Website ini dibuat untuk memenuhi Tugas 2 mata kuliah Pemrograman
+            Web berbasis Framework (TIF1336) dan bukan merupakan website resmi
+            MI Muhammadiyah Karanganyar. Informasi resmi madrasah:{' '}
+            <a
+              href="https://mimkra.sch.id/"
+              target="_blank"
+              rel="noreferrer"
+              className="footer-link"
+            >
+              mimkra.sch.id
+            </a>
           </p>
           <Link to="/kontak" className="footer-link">
             Hubungi kami
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
+      </div>
+
+      <div className="container">
+        <p className="site-footer__disclaimer" role="note">
+          <strong>Disclaimer:</strong> Website ini dibuat untuk memenuhi Tugas 2
+          mata kuliah Pemrograman Web berbasis Framework (TIF1336) dan{' '}
+          <strong>bukan merupakan website resmi</strong> MI Muhammadiyah
+          Karanganyar.
+        </p>
       </div>
 
       <div className="container site-footer__bottom">
