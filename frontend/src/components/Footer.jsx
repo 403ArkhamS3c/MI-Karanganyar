@@ -52,9 +52,9 @@ export default function Footer() {
         <div className="site-footer__col">
           <h3>Penerimaan Murid Baru</h3>
           <p>
-            Informasi alur pendaftaran, biaya, dan program madrasah tersedia di
-            poster resmi PMBM. Sampaikan pertanyaan Anda melalui kantor tata
-            usaha.
+            Website ini dibuat untuk memenuhi Tugas 2 Mata Kuliah
+            Pemrograman Website Berbasis Framework. Bukan Website Resmi 
+            dari Madrasah Ibtidaiyah Muhammadiyah Karanganyar.
           </p>
           <Link to="/kontak" className="footer-link">
             Hubungi kami
