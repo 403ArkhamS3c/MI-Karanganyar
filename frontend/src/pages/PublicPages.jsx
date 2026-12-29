@@ -26,7 +26,7 @@ import {
   submitContactMessage,
 } from '../services/api';
 import { formatDate } from '../utils/format';
-import { newsFallbackImage, VIDEO_GALLERY } from '../data/siteData';
+import { EKSTRAKURIKULER, newsFallbackImage, VIDEO_GALLERY } from '../data/siteData';
 
 /* -------------------------------------------------------------------------- */
 /*                                  BERITA                                    */
@@ -794,6 +794,112 @@ export function VideoPage() {
           </div>
         </div>
       )}
+    </>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                              EKSTRAKURIKULER                               */
+/* -------------------------------------------------------------------------- */
+
+const EKSTRA_NUMBERED = EKSTRAKURIKULER.map((item, index) => ({
+  ...item,
+  nomor: index + 1,
+}));
+
+const EKSTRA_BIDANG = EKSTRA_NUMBERED.reduce((groups, item) => {
+  const group = groups.find((entry) => entry.bidang === item.bidang);
+  if (group) {
+    group.items.push(item);
+  } else {
+    groups.push({ bidang: item.bidang, items: [item] });
+  }
+  return groups;
+}, []);
+
+export function EkstrakurikulerPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Pengembangan Diri"
+        title="Ekstra"
+        accent="kurikuler"
+        description="32 cabang kegiatan untuk menumbuhkan bakat, minat, dan karakter siswa di luar kelas."
+      />
+
+      <section className="section ekstra-page">
+        <div className="container">
+          <div className="ekstra-page__intro">
+            <p>
+              MI Muhammadiyah Karanganyar merupakan salah satu madrasah
+              ibtidaiyah unggulan yang tidak hanya fokus pada pencapaian
+              akademik, tetapi juga mengembangkan bakat, minat, serta potensi
+              siswa melalui kegiatan ekstrakurikuler yang beragam. Saat ini
+              tersedia <strong>32 jenis ekstrakurikuler</strong> yang dapat
+              diikuti oleh siswa sesuai minat dan kemampuannya.
+            </p>
+            <p>
+              Ragam kegiatan tersebut mencakup bidang keagamaan, olahraga,
+              seni, teknologi, kepemimpinan, hingga lingkungan. Dengan
+              banyaknya pilihan ekstrakurikuler, siswa diberikan kesempatan
+              untuk belajar, berkreasi, serta mengasah keterampilan di luar
+              kelas. Hal ini sejalan dengan visi sekolah untuk mencetak
+              generasi berakhlak mulia, berprestasi, mandiri, dan berdaya
+              saing tinggi.
+            </p>
+            <p>
+              Keberadaan 32 ekstrakurikuler di MI Muhammadiyah Karanganyar
+              menjadi bukti nyata komitmen sekolah dalam memberikan
+              <strong> pendidikan holistik</strong>, yaitu pendidikan yang
+              menyeimbangkan aspek intelektual, spiritual, emosional, dan
+              keterampilan hidup bagi setiap peserta didik.
+            </p>
+          </div>
+
+          <div className="ekstra-table-wrap">
+            <table
+              className="ekstra-table"
+              aria-label="Daftar kegiatan ekstrakurikuler di MI Muhammadiyah Karanganyar"
+            >
+              <thead>
+                <tr>
+                  <th scope="col" className="ekstra-table__no">
+                    No.
+                  </th>
+                  <th scope="col">Jenis Kegiatan</th>
+                  <th scope="col" className="ekstra-table__kelas">
+                    Kelas
+                  </th>
+                </tr>
+              </thead>
+              {EKSTRA_BIDANG.map((group) => (
+                <tbody key={group.bidang}>
+                  <tr className="ekstra-table__group">
+                    <th colSpan={3} scope="colgroup">
+                      Bidang {group.bidang}
+                    </th>
+                  </tr>
+                  {group.items.map((item) => (
+                    <tr key={item.nama}>
+                      <td className="ekstra-table__no">{item.nomor}.</td>
+                      <td>{item.nama}</td>
+                      <td className="ekstra-table__kelas">{item.kelas}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+
+          <div className="ekstra-page__cta">
+            <p>Ingin tahu lebih lanjut tentang kegiatan ekstrakurikuler madrasah?</p>
+            <Link to="/kontak" className="btn btn--primary">
+              Hubungi Kami
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

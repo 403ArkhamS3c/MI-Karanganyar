@@ -3274,6 +3274,7 @@ a {
   .ekstra-mosaic__card img {
     transition: none;
   }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -3454,5 +3455,128 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .video-card__trigger img {
     transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Halaman ekstrakurikuler
+------------------------------------------------------------------ */
+.ekstra-page__intro {
+  max-width: 780px;
+  margin-bottom: 40px;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.ekstra-page__intro p {
+  margin: 0 0 14px;
+}
+
+.ekstra-page__intro p:last-child {
+  margin-bottom: 0;
+}
+
+.ekstra-table-wrap {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  background: var(--white);
+}
+
+.ekstra-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.ekstra-table th,
+.ekstra-table td {
+  padding: 12px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.ekstra-table thead th {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ekstra-table__group th {
+  padding-top: 16px;
+  padding-bottom: 10px;
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  border-top: 1px solid var(--line-strong);
+}
+
+.ekstra-table tbody:first-of-type .ekstra-table__group th {
+  border-top: 0;
+}
+
+.ekstra-table__no {
+  width: 64px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ekstra-table thead .ekstra-table__no {
+  color: var(--white);
+}
+
+.ekstra-table__kelas {
+  width: 104px;
+  white-space: nowrap;
+}
+
+.ekstra-table thead .ekstra-table__kelas {
+  color: var(--white);
+}
+
+.ekstra-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ekstra-page__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 24px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.ekstra-page__cta p {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (max-width: 720px) {
+  .ekstra-table th,
+  .ekstra-table td {
+    padding: 10px 14px;
+  }
+
+  .ekstra-page__cta p {
+    font-size: 1.12rem;
   }
 }

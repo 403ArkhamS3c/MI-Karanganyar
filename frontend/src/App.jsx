@@ -7,6 +7,7 @@ import ProfilSectionPage from './pages/ProfilSectionPage';
 import {
   AgendaPage,
   ContactPage,
+  EkstrakurikulerPage,
   NewsDetailPage,
   NewsPage,
   VideoPage,
@@ -63,6 +64,7 @@ export default function App() {
           <Route path="/berita/:slug" element={<NewsDetailPage />} />
           <Route path="/agenda" element={<AgendaPage />} />
           <Route path="/video" element={<VideoPage />} />
+          <Route path="/ekstrakurikuler" element={<EkstrakurikulerPage />} />
           <Route path="/kontak" element={<ContactPage />} />
           <Route path="/admin" element={<ExternalAdminRedirect />} />
           <Route path="*" element={<Navigate to="/" replace />} />

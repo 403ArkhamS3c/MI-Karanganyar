@@ -367,6 +367,10 @@ export default function Home() {
             <div>
               <p className="kicker">Pengembangan Diri</p>
             </div>
+            <Link to="/ekstrakurikuler" className="text-link">
+              Selengkapnya
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="ekstra-hero">
