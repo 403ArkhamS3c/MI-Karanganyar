@@ -28,7 +28,7 @@ uv run python manage.py runserver
 Server: `http://localhost:8000`
 
 > `seed_data` bersifat **idempotent** — aman dijalankan berulang. Perintah ini
-> membaca dataset di `../data` (hasil scraping mimkra.sch.id) dan mengisi
+> membaca dataset di `../data` (data resmi mimkra.sch.id) dan mengisi
 > profil, kategori, 712 berita, pengurus struktural, layanan, agenda contoh,
 > serta tautan. Lokasi dataset dapat diubah dengan variabel `SEED_DATA_DIR`.
 
@@ -272,7 +272,7 @@ backend/
 
 ## 9. Catatan
 
-- **Agenda contoh**: dataset scraping tidak memuat jadwal kegiatan, sehingga
+- **Agenda contoh**: dataset sumber tidak memuat jadwal kegiatan, sehingga
   `seed_data` mengisi 4 agenda contoh (PAS, libur, PMBM, awal semester) —
   silakan diedit/dihapus lewat Django Admin atau API kelola.
 - **Pengurus** diambil hanya dari posisi struktural (kepala/wakil kepala/
