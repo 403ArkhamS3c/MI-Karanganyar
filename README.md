@@ -18,7 +18,7 @@ Website resmi **Madrasah Ibtidaiyah (MI) Muhammadiyah Karanganyar** (MIM Karanga
 | API | <https://api-production-1ae85a7e.up.railway.app/api> |
 | Swagger / dokumentasi API | <https://api-production-1ae85a7e.up.railway.app/api/docs/> |
 | Panel admin (Django Admin) | <https://api-production-1ae85a7e.up.railway.app/admin/> |
-| Domain sendiri | <https://mi-muhammadiyah-karanganyar.my.id> *(target; DNS belum diarahkan)* |
+| Domain sendiri | <https://mi-muhammadiyah-karanganyar.my.id> (alias Vercel aktif, juga `www`) |
 
 ---
 
@@ -243,16 +243,16 @@ docker compose exec api python manage.py seed_data    # sekali saja
 - Frontend di-deploy ke Vercel (project `mi-karanganyar`, dari folder `frontend/`); environment variable `VITE_API_BASE_URL` diisi dengan URL API produksi.
 - Backend di-deploy dari folder `backend/` dengan `DATABASE_URL`, `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, dan `CSRF_TRUSTED_ORIGINS` disimpan sebagai environment variable Railway (bukan di dalam kode).
 - Migrasi database dijalankan otomatis oleh entrypoint (`backend/scripts/entrypoint.sh`) sebelum Gunicorn; data diisi sekali melalui perintah seed ke database produksi.
-- **Domain sendiri:** `mi-muhammadiyah-karanganyar.my.id` (dan `www`) sudah diizinkan di backend (`ALLOWED_HOSTS`, CORS, CSRF); DNS ke Vercel tinggal diarahkan sesuai tabel di bawah.
+- **Domain sendiri:** `mi-muhammadiyah-karanganyar.my.id` dan `www.mi-muhammadiyah-karanganyar.my.id` sudah aktif sebagai alias project Vercel dan diizinkan di backend (`ALLOWED_HOSTS`, CORS, CSRF).
 
-### Record DNS domain (target konfigurasi)
+### Record DNS domain
 
 | Domain | Tipe | Nilai | Keterangan |
 |---|---|---|---|
 | `mi-muhammadiyah-karanganyar.my.id` | A | `76.76.21.21` | Frontend (Vercel) |
 | `www.mi-muhammadiyah-karanganyar.my.id` | CNAME | `cname.vercel-dns.com` | Frontend (Vercel) |
 
-> Nilai final DNS ditampilkan oleh Vercel saat menambahkan domain pada project; sesuaikan bila Vercel memberikan record yang berbeda.
+> Domain dikelola sebagai custom domain pada project Vercel `mi-karanganyar`; nilai di atas adalah record yang dipakai Vercel.
 
 ---
 
