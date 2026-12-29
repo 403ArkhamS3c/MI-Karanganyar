@@ -71,15 +71,6 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="container">
-        <p className="site-footer__disclaimer" role="note">
-          <strong>Disclaimer:</strong> Website ini dibuat untuk memenuhi Tugas 2
-          mata kuliah Pemrograman Web berbasis Framework (TIF1336) dan{' '}
-          <strong>bukan merupakan website resmi</strong> MI Muhammadiyah
-          Karanganyar.
-        </p>
-      </div>
-
       <div className="container site-footer__bottom">
         <p>© {year} MI Muhammadiyah Karanganyar.</p>
         <p>Madrasah Ibtidaiyah Muhammadiyah · Karanganyar</p>
