@@ -537,6 +537,65 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Lokasi Madrasah */}
+      <section className="section lokasi" id="lokasi">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="kicker">Kunjungi Kami</p>
+              <h2 className="section-title">Lokasi madrasah</h2>
+            </div>
+            <a
+              href="https://maps.google.com/?q=Jl.+Citarum+I+No.+9,+Manggeh,+Tegalgede,+Karanganyar,+Jawa+Tengah+57714"
+              target="_blank"
+              rel="noreferrer"
+              className="text-link"
+            >
+              Buka di Google Maps
+              <MapPin size={16} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="lokasi__grid">
+            <div className="lokasi__info">
+              <h3>MI Muhammadiyah Karanganyar</h3>
+              <p>
+                Jl. Citarum I No. 9, Manggeh, Tegalgede, Kec. Karanganyar,
+                Kabupaten Karanganyar, Jawa Tengah 57714
+              </p>
+              <dl>
+                <div>
+                  <dt>Telepon</dt>
+                  <dd>
+                    <a href="tel:0271494485">0271-494485</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:mimuhkra1@gmail.com">mimuhkra1@gmail.com</a>
+                  </dd>
+                </div>
+              </dl>
+              <Link to="/kontak" className="btn btn--outline btn--small">
+                Halaman kontak
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="lokasi__map">
+              <iframe
+                src="https://www.google.com/maps?q=Jl.+Citarum+I+No.+9,+Manggeh,+Tegalgede,+Karanganyar,+Jawa+Tengah+57714&output=embed"
+                title="Peta lokasi MI Muhammadiyah Karanganyar"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Modal Poster PMBM */}
       {pmbmOpen && (
         <div
